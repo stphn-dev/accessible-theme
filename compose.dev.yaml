@@ -1,0 +1,34 @@
+# Local Ghost for theme development. Not used in production.
+# Start:  npm run ghost:up   then open http://localhost:2369/ghost
+# Runs on 2369 so it doesn't collide with the ghost-theme instance on 2368.
+name: all-access-theme
+services:
+  ghost:
+    image: ghost:6-alpine
+    # Start as root only to give the node user the two folders Docker creates
+    # as root (the volume and the theme's mount point), then hand over to the
+    # stock entrypoint as node. Run as root, the stock entrypoint chowns
+    # everything under content/, including this repo.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - chown node:node /var/lib/ghost/content /var/lib/ghost/content/themes && exec gosu node docker-entrypoint.sh "$$@"
+      - --
+    command: ["node", "current/index.js"]
+    ports:
+      - "2369:2368"
+    environment:
+      NODE_ENV: development
+      url: http://localhost:2369
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+      # Local Ghost can't send mail, so skip the emailed login code for staff.
+      security__staffDeviceVerification: "false"
+    volumes:
+      - ghost-content:/var/lib/ghost/content                  # local Ghost data (a Docker volume, outside the repo)
+      - ./:/var/lib/ghost/content/themes/all-access-theme     # this repo, live
+
+# Ghost data lives in a named volume, not in the repo: Ghost validates the
+# whole theme folder, and its own data would fail that check.
+# `npm run ghost:down` keeps the data; `npm run ghost:reset` wipes it.
+volumes:
+  ghost-content:

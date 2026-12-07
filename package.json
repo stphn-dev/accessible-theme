@@ -1,0 +1,24 @@
+{
+  "name": "all-access-theme",
+  "description": "An accessibility-first Ghost theme for non-profits",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "ghost-theme"
+  ],
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "scripts": {
+    "test": "gscan . --v6",
+    "ghost:up": "docker compose -f compose.dev.yaml up -d",
+    "ghost:down": "docker compose -f compose.dev.yaml down",
+    "ghost:reset": "docker compose -f compose.dev.yaml down -v",
+    "ghost:restart": "docker compose -f compose.dev.yaml restart ghost",
+    "ghost:logs": "docker compose -f compose.dev.yaml logs -f ghost"
+  },
+  "devDependencies": {
+    "gscan": "^6.7.0"
+  }
+}
