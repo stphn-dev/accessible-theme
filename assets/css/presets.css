@@ -76,7 +76,7 @@
     padding-left: var(--space-l);
   }
   [data-preset="clear"] .route:is(:hover, :focus-visible) .route-arrow { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     [data-preset="clear"] .route { grid-template-columns: minmax(220px, 4fr) 7fr auto; column-gap: var(--space-xl); }
     [data-preset="clear"] .route-desc { grid-column: 2; grid-row: 1; }
     [data-preset="clear"] .route-arrow { grid-column: 3; grid-row: 1; }
@@ -128,7 +128,7 @@
     border-radius: var(--radius-l);
     box-shadow: 0 0 0 6px var(--primary), 0 0 0 8px var(--on-primary);
   }
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     [data-preset="warm"] .hero--cover {
       display: grid;
       grid-template-columns: 1fr min(100% - 2 * var(--gutter), var(--container)) 1fr;
@@ -175,7 +175,7 @@
 
   /* Directory: routed green sign tiles, two-up. Hover paints the ochre blaze. */
   [data-preset="warm"] .directory { border-top: 0; gap: var(--space-m); }
-  @media (min-width: 700px) { [data-preset="warm"] .directory { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 43.75em) { [data-preset="warm"] .directory { grid-template-columns: 1fr 1fr; } }
   [data-preset="warm"] .route {
     height: 100%;
     align-items: start;
@@ -219,9 +219,9 @@
   /* Hero with cover: edge-to-edge photo, sign panel spanning the container. */
   [data-preset="bold"] .hero--cover .hero-media { width: 100%; margin-top: 0; }
   [data-preset="bold"] .hero--cover .hero-media img { border-radius: 0; aspect-ratio: 4 / 3; }
-  @media (min-width: 700px) { [data-preset="bold"] .hero--cover .hero-media img { aspect-ratio: auto; height: min(62vh, 620px); } }
+  @media (min-width: 43.75em) { [data-preset="bold"] .hero--cover .hero-media img { aspect-ratio: auto; height: min(62vh, 620px); } }
   [data-preset="bold"] .hero-panel { border: 0; outline: 1px solid var(--edge-primary); outline-offset: -1px; }
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     [data-preset="bold"] .hero--cover .hero-panel {
       left: calc((100% - min(100% - 2 * var(--gutter), var(--container))) / 2);
       width: min(100% - 2 * var(--gutter), 860px);
@@ -250,7 +250,7 @@
     border: 1px solid var(--edge-primary);
   }
   [data-preset="bold"] .route:hover .route-arrow, [data-preset="bold"] .route:focus-visible .route-arrow { background: var(--text); color: var(--bg); border-color: var(--text); }
-  @media (max-width: 699px) { [data-preset="bold"] .route-arrow { width: 52px; height: 52px; } }
+  @media (max-width: 43.6875em) { [data-preset="bold"] .route-arrow { width: 52px; height: 52px; } }
 
   [data-preset="bold"] .post-card-title { font-weight: 800; letter-spacing: -0.01em; }
   [data-preset="bold"] .notice-date { border-width: 3px; }

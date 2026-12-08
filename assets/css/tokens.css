@@ -34,10 +34,10 @@
   --button-h: 48px;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   :root { --gutter: 32px; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   :root { --gutter: 40px; }
 }
 
