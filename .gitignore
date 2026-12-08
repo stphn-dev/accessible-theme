@@ -1,3 +1,6 @@
 node_modules/
 *.zip
 .DS_Store
+
+# Local build handoff notes (not part of the theme)
+docs/handoff/

@@ -1,0 +1,118 @@
+# Build brief: accessible Ghost theme for nonprofits
+
+## 1. What we're building
+
+The Handlebars theme behind the approved design comps at https://accessible-presets.mission-to-civilize.workers.dev/: one set of templates and partials, with three presets (Clear, Warm, Bold) selected by a theme setting and driven by CSS only. Ghost 6, MIT, WCAG 2.2 AA. The working name is pending a poll: use `accessible-theme` for `package.json`, the folder and the local Ghost theme.
+
+## 2. Sources of truth
+
+| Question | Where the answer is |
+| --- | --- |
+| What users can and can't customize, color rules, components, how accessibility is tested | `docs/DESIGN-BRIEF.md` |
+| The visual system and its named rules | `docs/DESIGN.md` |
+| Exact markup, classes and CSS | The comps: [`tools/partials.mjs`](https://accessible-presets.mission-to-civilize.workers.dev/tools/partials.mjs), [`tools/build.mjs`](https://accessible-presets.mission-to-civilize.workers.dev/tools/build.mjs), [`tools/cards.mjs`](https://accessible-presets.mission-to-civilize.workers.dev/tools/cards.mjs) and [`css/`](https://accessible-presets.mission-to-civilize.workers.dev/css/presets.css) |
+| Which preset does what | The comps' [README](https://accessible-presets.mission-to-civilize.workers.dev/README.md), "The design" |
+| Who the product is for | `docs/PRODUCT.md` |
+
+When the comps and DESIGN-BRIEF disagree, ask. Don't pick one.
+
+The comps are published at https://accessible-presets.mission-to-civilize.workers.dev/ and aren't in this repo. Open any page there and use the Preview settings bar to switch preset, color mode, logo, cover, featured image and brand header. During the build they're the visual target: match them, and if a comp looks wrong, say so. Once M0 copies their CSS into `assets/`, this theme is the source of truth and the comps are a historical reference.
+
+## 3. Porting the comps
+
+**Markup parity is the rule.** The CSS carries the preset designs, so the Handlebars must output the comps' elements, class names, attributes and nesting. Diff a rendered page against its comp when in doubt. If Ghost's markup forces a CSS change (editor cards, Portal, members forms, pagination), make the smallest change and list it in the milestone summary: what changed, where, and why. Never restyle quietly. A change that would alter how a preset looks goes to the maintainer first.
+
+**Carry over as-is**, into `assets/`:
+
+- `css/tokens.css`, `theme.css`, `content.css`, `presets.css`. They're already layered (`@layer reset, base, layout, components, content, preset, utilities`) and keyed off attributes on `<html>`, so they need almost no change.
+- `js/theme.js` (the Menu disclosure and accessible toggle cards).
+- `tools/check-contrast.mjs` goes in `tools/` and becomes `npm run test:contrast`.
+
+**Don't carry over** (demo only): `css/demo.css`, `js/demo.js`, the Preview settings bar, the inline BOOT script in `partials.mjs`, `tools/build.mjs`, and every `data-demo-*` attribute. The comp photos are demo content for the local Ghost instance, not theme assets. `images/CREDITS.md` has their licenses.
+
+**Partials.** `tools/partials.mjs` and `tools/cards.mjs` were written to mirror the future partials. Port each exported function to `partials/<name>.hbs`: `header`, `footer`, `signupBand` → `signup-band`, `wayfinder`, `postCard` → `post-card`, `postRow` → `post-row`, `notice`, `directory`, `sign`, `icon` (inline SVG, `aria-hidden`), and the hero. `cards.mjs` is the kitchen-sink content: rebuild it as real editor content in local Ghost, not as a template.
+
+## 4. Comps → templates
+
+| Comp | Ghost file | Notes |
+| --- | --- | --- |
+| `index.html` | `home.hbs` | The homepage only. `index.hbs` is the paginated post list (`/page/2/`), built from the same notices. |
+| `post.html` | `post.hbs` | |
+| `page.html` | `page.hbs` | |
+| `landing.html` | `custom-landing.hbs` *(name: see section 9)* | Page hero from the page's own title, excerpt and featured image, then full-width editor content |
+| `narrow.html` | `custom-narrow.hbs` | "On this page" box: see section 9 |
+| `tag.html` | `tag.hbs` | |
+| `author.html` | `author.hbs` | |
+| `404.html` | `error-404.hbs` | Always the no-image hero (`hero--plain hero--static`) |
+| *(no comp)* | `error.hbs` | Same layout as the 404, with a generic message |
+| `cards.html` | *(content, not a template)* | The kitchen-sink page in local Ghost, used by every test |
+
+## 5. Demo controls → Ghost data
+
+Each Preview-bar control stands in for something Ghost provides. Every attribute the CSS reads stays on `<html>`.
+
+| Comp | In the theme |
+| --- | --- |
+| `data-preset` | Custom setting `preset` (select: Clear, Warm, Bold; default Clear), lowercased with `{{#match}}` |
+| `data-color-mode` | Custom setting `color_mode` (select: Auto, Light only, Dark only → `auto` / `light` / `dark`) |
+| `data-type` | Custom setting `typeface_style` (select: Preset default, Modern sans-serif, Classic serif → `default` / `sans` / `serif`). Ghost's own font picker already flows through `--gh-font-body` / `--gh-font-heading` in tokens.css. |
+| `data-brand-header` | Custom setting `brand_header_footer` (boolean) |
+| `--accent-primary` | `{{@site.accent_color}}`, in an inline `<style>` in `default.hbs` |
+| `--accent-secondary` | Custom setting `secondary_accent` (color) |
+| `--accent-*-text` | `{{contrast_text_color @site.accent_color}}` and `{{contrast_text_color @custom.secondary_accent}}`: black or white, decided on the server (DESIGN-BRIEF §5; [helper docs](https://docs.ghost.org/themes/helpers/utility/contrast_text_color)). The helper returns `#FFFFFF` for a missing or invalid color, so give `secondary_accent` a default in `package.json`. The docs only show `@site.accent_color` as its input, so check in M1 that the secondary accent setting works with it too. The CSS `contrast-color()` refinement in tokens.css stays. |
+| Dark-mode logo (`.logo-dark`) | Custom setting `logo_dark` (image), falling back to `@site.logo` |
+| `data-demo-logo` | `{{#if @site.logo}}`: image logo alone, otherwise the site title as a wordmark |
+| `data-demo-cover` | `{{#if @site.cover_image}}` on the homepage hero |
+| `data-demo-feature` | `{{#if feature_image}}` on post and page heroes |
+
+That's six custom settings out of Ghost's limit of 20. Each new one must pass the four tests in DESIGN-BRIEF §4.
+
+## 6. Decisions already made
+
+- **Clear is "tinted fields":** soft accent washes, 1 px keylines, 4 px corners. Route lines with stops were tried and rejected. Don't bring them back.
+- **Light and dark** are both supported. The setting is Auto (the default), Light only or Dark only. There's no visitor toggle.
+- **Logos include their wordmark.** When there's an image logo, never print the site title next to it. On the brand-colored header, an image logo sits on a small plate in the page color.
+- **Focus ring:** the preset's focus color, switching to the accent's text color inside accent fills (not `currentColor`). Approved.
+- **The filled secondary sign stays**, and Bold's signup band uses the secondary accent as a fill.
+- **Heroes use the item's own featured image**, never only the Publication cover. Every hero has a designed no-image state: from 1100 px the statement sits on the left, with the lede and route signs on the right. The homepage hero uses the Publication cover and has the same no-image state.
+- **Don't stack heroes.** Gate the template's page hero on `@page.show_title_and_feature_image`, so an editor who opens a page with a header card doesn't get two heroes.
+- **The theme README must say:** Ghost renders toggle-card and product-card titles as `<h4>`, which skips a heading level; that's reported upstream and the theme can't fix it. It must also say that an uploaded logo is assumed to include the wordmark (Ghost recommends 600 × 72).
+- **Portal is Ghost's own UI.** Link to it (`data-portal="signup"`). Its accessibility problems are documented and reported upstream, not patched.
+
+## 7. Ghost details to get right
+
+- `package.json`: `"card_assets": false`, `image_sizes` matching the comp `sizes` attributes, the custom settings above, and `posts_per_page`.
+- Images: `{{img_url feature_image size="…"}}` with `srcset` and `sizes`, real alt text (`feature_image_alt`), `loading="lazy"` except the hero image.
+- The signup band is Ghost's members form (`data-members-form="signup"`, `data-members-email`), with success and error messages announced (`role="status"` / `role="alert"`) and tied to the field.
+- The header and footer navigation use `{{navigation}}` and `{{navigation type="secondary"}}` with custom `partials/navigation.hbs`, keeping `aria-current="page"`.
+- The wayfinder breadcrumb is built from the context (`{{#is}}`, primary tag, author). It doesn't appear on the homepage.
+- Pagination is real links with 44 px targets, inside a labeled `nav`.
+- Reference every asset with `{{asset}}`.
+
+## 8. Milestones
+
+Stop after each one with a summary: what changed, side-by-side screenshots, any CSS changes made to fit Ghost's markup, `npm test` results (gscan, contrast, axe and the Playwright checks) for every template so far, Lighthouse (mobile) for the pages touched, and any open questions.
+
+**Side-by-side screenshots.** For each template touched, show the theme page next to its comp in all three presets, in light and dark, at 390 and 1280 px. Match the comp's Preview settings to the Ghost settings (logo, cover, featured image, brand header). Call out every visible difference, even one you think is fine.
+
+- **M0: Setup and checks.** `package.json` (settings, image sizes, `card_assets`), the folder structure, the CSS and JS from the comps in `assets/`, and local Ghost running with the theme active. Seed the demo content: the Northgate posts, pages, tags, author, navigation and the kitchen-sink page. Set up the automated checks from DESIGN-BRIEF §10 now, so every later milestone runs them:
+  - `npm run test:contrast`: the contrast script with the accent sweep (§10.1).
+  - `npm run test:a11y`: Playwright + axe-core (WCAG 2.0, 2.1 and 2.2 A and AA) over the §10.2 matrix: presets, light and dark, the Light-only and Dark-only settings, brand header on and off, both typeface styles, a few sweep accents, 390 and 1280 px. Plus reflow at 320 px and 200% zoom, Tab reachability with a visible focus, reduced motion, and no third-party requests (§10.2–10.3).
+  - `npm test` runs gscan and both of the above.
+  - CI on pull requests runs `npm test`; a failure blocks the merge.
+  Start the page list with whatever exists; each milestone adds its templates to it.
+- **M1: Shell.** `default.hbs` with the `<html>` attributes from settings, the accent `<style>`, skip link, header with logo states and the Menu disclosure, footer, signup band, wayfinder. Brand header on and off.
+- **M2: Post and page.** `post.hbs`, `page.hbs`, featured image on and off, related posts ("Keep reading" directory), every editor card on the kitchen-sink page in every preset.
+- **M3: Homepage.** `home.hbs`: hero with cover on and off, the door plates, the directory, the latest notices. Content source per section 9.
+- **M4: Archives.** `index.hbs`, `tag.hbs`, `author.hbs`, pagination.
+- **M5: Custom pages and errors.** Landing, narrow with "On this page", `error-404.hbs`, `error.hbs`.
+- **M6: Release checks and docs.** Lighthouse CI on home, post and the kitchen-sink page (§10.3), and the manual release checklist from §10.4 as `docs/RELEASE-CHECKLIST.md`. README, `CUSTOMIZING.md` and the accessibility statement, including "Settings can't make your site inaccessible. Custom CSS can."
+
+## 9. Open questions (ask, don't decide)
+
+1. **Landing template name.** DESIGN-BRIEF §8 says `custom-full-width.hbs`, with no title block. The comps say `custom-landing.hbs`, with a page hero from the page's title, excerpt and featured image. Which name, and should the hero be optional?
+2. **Homepage content.** The hero lede, the door plates (hours, address, delivery) and the directory routes are hard-coded in the comp. Where do they live in Ghost: a `home` page read with `{{#get}}`, secondary navigation for the directory, custom settings, or the editor? This affects how many settings remain.
+3. **"On this page" on narrow pages.** Handlebars can't read the content's headings. The options are a small progressive-enhancement script (the page works without it; the box only appears with JS) or a box the editor writes by hand.
+4. **Header action.** The comp's header sign is "Subscribe" (Portal). Should it hide when members are off (`@site.members_enabled`), and can an org relabel it?
+5. **Footer columns.** The comp has three titled link columns plus an address. Ghost's secondary navigation is one flat list. Should the footer be one list, or be grouped by a naming convention?
+6. **Theme name** (pending the poll).
