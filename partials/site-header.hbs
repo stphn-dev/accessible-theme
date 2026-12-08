@@ -6,11 +6,11 @@
 
     <div class="header-actions">
       {{#if @site.members_enabled}}
-        {{!-- Portal opens on click. Without JavaScript, the link goes to the signup band. --}}
+        {{!-- Ghost's Portal opens on click; it needs JavaScript. --}}
         {{#if @member}}
           <a class="sign sign--plain" href="#/portal/account" data-portal="account">Account</a>
         {{else}}
-          <a class="sign sign--plain" href="#subscribe" data-portal="signup">Subscribe</a>
+          <a class="sign sign--plain" href="#/portal/signup" data-portal="signup">Subscribe</a>
         {{/if}}
       {{/if}}
 
