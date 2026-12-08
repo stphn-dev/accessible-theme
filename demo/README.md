@@ -20,6 +20,8 @@ The staff account (Marcus Bell, `marcus@example.com`) is included without its pa
 
 ## Importing into a fresh Ghost
 
+`npm run ghost:seed` does all of this for you (see `scripts/seed.mjs`). By hand:
+
 1. Copy `content/images/` and `content/media/` into Ghost's content folder. From the repo root, with the theme's Docker setup:
    `docker cp demo/content/images/. accessible-theme-ghost-1:/var/lib/ghost/content/images/`
    `docker cp demo/content/media/. accessible-theme-ghost-1:/var/lib/ghost/content/media/`

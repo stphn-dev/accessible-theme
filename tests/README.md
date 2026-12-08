@@ -5,8 +5,8 @@ Playwright loads the theme in a local Ghost and runs axe-core (WCAG 2.0, 2.1 and
 ## Before you run them
 
 1. Start Ghost: `npm run ghost:up`.
-2. Import the Northgate demo content (`demo/README.md`). The tests visit its pages by slug.
-3. Give the tests a staff login, so they can switch the theme's settings. Copy `.env.example` to `.env` and fill it in. `.env` is ignored by git.
+2. Load the demo content: `npm run ghost:seed`. On a fresh Ghost it creates a local staff login and saves it to `.env`, which git ignores. The tests use that login to switch the theme's settings, and visit the demo pages by slug.
+3. If your Ghost was already set up by hand, put its staff login in `.env` first (copy `.env.example`), then run `npm run ghost:seed`.
 4. Install Playwright's browser once: `npx playwright install chromium`.
 
 ## Running

@@ -79,6 +79,7 @@
     "screenshots": "node scripts/screenshots.mjs",
     "ghost:up": "docker compose -f compose.dev.yaml up -d",
     "ghost:down": "docker compose -f compose.dev.yaml down",
+    "ghost:seed": "node scripts/seed.mjs",
     "ghost:reset": "docker compose -f compose.dev.yaml down -v",
     "ghost:restart": "docker compose -f compose.dev.yaml restart ghost",
     "ghost:logs": "docker compose -f compose.dev.yaml logs -f ghost"

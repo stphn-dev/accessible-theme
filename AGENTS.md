@@ -15,10 +15,11 @@ Read these before changing anything:
 |---|---|
 | `npm install` | Installs the dev-only test tools: gscan, Playwright and axe. Then `npx playwright install chromium` once |
 | `npm run ghost:up` | Starts local Ghost 6 in Docker at http://localhost:2369 with this folder mounted as the theme `accessible-theme` |
+| `npm run ghost:seed` | Sets up local Ghost with the demo content in `demo/` and activates the theme. On a fresh Ghost it creates a local login and saves it to `.env`. Safe to run again |
 | `npm run ghost:restart` | Restarts Ghost. Needed after adding a template file or changing `package.json` |
 | `npm run ghost:logs` | Ghost's logs. Check here first when something doesn't render |
 | `npm run ghost:down` | Stops Ghost and keeps its data. `npm run ghost:reset` wipes it |
-| `npm test` | gscan (`--v6`), the contrast script, and the Playwright + axe checks. Must pass before any commit. The Playwright checks need local Ghost with the demo content and a `.env` login (`tests/README.md`) |
+| `npm test` | gscan (`--v6`), the contrast script, and the Playwright + axe checks. Must pass before any commit. The Playwright checks need local Ghost, seeded with `npm run ghost:seed` |
 | `npm run test:a11y` | Only the Playwright + axe checks |
 | `npm run screenshots -- [page ...]` | Each theme page next to its comp, in every preset, light and dark, at 390 and 1280 px. Open `screenshots/index.html`. Narrow it with `--presets=clear`, `--modes=light` or `--widths=390` |
 
