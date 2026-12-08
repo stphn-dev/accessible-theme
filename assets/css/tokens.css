@@ -181,3 +181,59 @@
     --on-secondary: contrast-color(var(--secondary));
   }
 }
+
+/* ---------- Fallback for browsers without light-dark() ----------
+   Support policy (DESIGN-BRIEF §10.5): current browsers get the full design. Older ones
+   (light-dark() arrived in Safari 17.5 and Chrome 123, in 2024) get a
+   readable, usable page in light mode. Without this block every preset
+   color would fail there and the page would drop to browser defaults.
+   Same light values as above, so the contrast results hold. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root[data-preset="clear"] {
+    --bg: #FFFFFF;
+    --alt: #F1F3F5;
+    --text: #121518;
+    --muted: #49525B;
+    --border: #727C86;
+    --hair: #DADFE4;
+    --link: #0A4FA3;
+    --focus: #121518;
+  }
+  :root[data-preset="warm"] {
+    --bg: #F3F2ED;
+    --alt: #E7E5DD;
+    --text: #1E1D1A;
+    --muted: #504D46;
+    --border: #78756C;
+    --hair: #D3D0C5;
+    --link: #8A3A12;
+    --focus: #211C17;
+  }
+  :root[data-preset="bold"] {
+    --bg: #FFFFFF;
+    --alt: #F0F0EC;
+    --text: #0A0A0A;
+    --muted: #3E3E3E;
+    --border: #5F5F5F;
+    --hair: #D3D3CE;
+    --link: #1B3BC4;
+    --focus: #0A0A0A;
+  }
+  :root {
+    --tint: color-mix(in srgb, var(--primary) var(--tint-light), var(--bg));
+    --tint-2: color-mix(in srgb, var(--secondary) var(--tint-light), var(--bg));
+    --edge-primary: transparent;
+    --edge-secondary: transparent;
+  }
+  /* Light only: no dark form controls or scrollbars on a light page. */
+  :root[data-color-mode] { color-scheme: light; }
+  /* Always the light logo. Unlayered, so it beats the layered theme.css rules. */
+  .logo-light { display: block; }
+  .logo-dark { display: none; }
+
+  /* Before color-mix() (Safari 16.2, Chrome 111, Firefox 113): tinted
+     fields use the alternate ground, which passes with every text color. */
+  @supports not (color: color-mix(in srgb, #000, #fff)) {
+    :root { --tint: var(--alt); --tint-2: var(--alt); }
+  }
+}
