@@ -9,3 +9,8 @@ docs/handoff/
 .env
 test-results/
 playwright-report/
+
+# Side-by-side screenshots (npm run screenshots)
+screenshots/
+
+.impeccable

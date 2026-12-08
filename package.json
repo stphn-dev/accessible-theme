@@ -76,6 +76,7 @@
     "test:contrast": "node scripts/check-contrast.mjs",
     "test:gscan": "gscan . --v6",
     "test:a11y": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
     "ghost:up": "docker compose -f compose.dev.yaml up -d",
     "ghost:down": "docker compose -f compose.dev.yaml down",
     "ghost:reset": "docker compose -f compose.dev.yaml down -v",
