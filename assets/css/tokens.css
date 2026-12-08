@@ -14,31 +14,31 @@
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, Cambria, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --gutter: 20px;
-  --container: 1120px;
-  --reading: 680px;
-  --narrow: 600px;
-  --wide: 960px;
+  --gutter: 1.25rem;
+  --container: 70rem;
+  --reading: 42.5rem;
+  --narrow: 37.5rem;
+  --wide: 60rem;
 
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-s: 12px;
-  --space-m: 16px;
-  --space-l: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-  --space-4xl: 96px;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
 
   --tap: 44px;
   --button-h: 48px;
 }
 
 @media (min-width: 43.75em) {
-  :root { --gutter: 32px; }
+  :root { --gutter: 2rem; }
 }
 @media (min-width: 68.75em) {
-  :root { --gutter: 40px; }
+  :root { --gutter: 2.5rem; }
 }
 
 /* ---------- Clear: tinted fields. Cool white, soft accent washes, keylines. ---------- */

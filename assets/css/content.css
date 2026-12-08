@@ -175,7 +175,7 @@
   .kg-btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: var(--button-h);
-    padding: var(--space-xs) 22px;
+    padding: var(--space-xs) 1.375rem;
     border-radius: var(--radius-m);
     font-family: var(--font-heading);
     font-weight: 700;
@@ -202,7 +202,7 @@
   .kg-bookmark-title { font-weight: 700; font-size: 1.0625rem; color: var(--link); }
   .kg-bookmark-description { color: var(--muted); font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .kg-bookmark-metadata { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--small); color: var(--muted); }
-  .kg-bookmark-icon { width: 20px; height: 20px; }
+  .kg-bookmark-icon { width: 1.25rem; height: 1.25rem; }
   .kg-bookmark-publisher::before { content: "·"; margin-right: var(--space-xs); }
   .kg-bookmark-thumbnail img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
 
@@ -225,7 +225,7 @@
   .kg-file-card-metadata { display: flex; gap: var(--space-s); font-size: var(--small); color: var(--muted); margin-top: var(--space-2xs); }
   .kg-file-card-icon {
     display: grid; place-items: center; flex: none;
-    width: 52px; height: 52px;
+    width: 3.25rem; height: 3.25rem;
     background: var(--primary); color: var(--on-primary);
     border: 1px solid var(--edge-primary);
     border-radius: var(--radius-m);
@@ -236,7 +236,7 @@
   .kg-product-card-container {
     display: grid;
     gap: var(--space-m);
-    max-width: 480px;
+    max-width: 30rem;
     padding: var(--space-l);
     border: var(--rule-strong) solid var(--text);
     border-radius: var(--radius-l);
@@ -256,13 +256,13 @@
     overflow: hidden;
   }
   .kg-header-card-content { position: relative; max-width: var(--container); margin-inline: auto; }
-  .kg-header-card-text { display: grid; gap: var(--space-m); max-width: 760px; justify-items: start; }
+  .kg-header-card-text { display: grid; gap: var(--space-m); max-width: 47.5rem; justify-items: start; }
   .kg-header-card-text.kg-align-center { margin-inline: auto; text-align: center; justify-items: center; }
   .gh-content .kg-header-card-heading { margin: 0; font-size: var(--h1-hero); font-weight: var(--display-weight); line-height: 1.05; }
   .kg-header-card-subheading { font-size: var(--lede); line-height: 1.45; max-width: 46ch; }
   .kg-header-card-button {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--button-h); padding: var(--space-xs) 24px;
+    min-height: var(--button-h); padding: var(--space-xs) 1.5rem;
     border-radius: var(--radius-m);
     font-family: var(--font-heading); font-weight: 700;
     text-decoration: none;
@@ -290,7 +290,7 @@
 
   /* ---------- Signup card ---------- */
   .kg-signup-card { padding: var(--space-3xl) var(--gutter); background: var(--tint); border-block: var(--rule) solid var(--hair); }
-  .kg-signup-card-content { max-width: 640px; margin-inline: auto; display: grid; gap: var(--space-m); }
+  .kg-signup-card-content { max-width: 40rem; margin-inline: auto; display: grid; gap: var(--space-m); }
   .kg-signup-card-heading { font-size: var(--h2); }
   .kg-signup-card-subheading { color: var(--text); }
   .kg-signup-card-form { display: grid; gap: var(--space-s); margin-top: var(--space-s); }
@@ -309,7 +309,7 @@
     text-align: center;
     color: var(--muted);
   }
-  .kg-audio-card .media-placeholder { aspect-ratio: auto; min-height: 96px; }
+  .kg-audio-card .media-placeholder { aspect-ratio: auto; min-height: 6rem; }
 
   /* ---------- Footnotes ---------- */
   .footnotes { font-size: 1rem; color: var(--muted); border-top: var(--rule) solid var(--hair); padding-top: var(--space-l); }
@@ -326,13 +326,13 @@
   }
   :is(.kg-btn, .kg-header-card-button, .kg-cta-button)::after {
     content: "";
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     flex: none;
     border-radius: var(--radius-s);
     background: currentColor;
     --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E");
-    mask: var(--arrow) center / 18px no-repeat, linear-gradient(#000 0 0);
+    mask: var(--arrow) center / 1.125rem no-repeat, linear-gradient(#000 0 0);
     mask-composite: exclude;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
