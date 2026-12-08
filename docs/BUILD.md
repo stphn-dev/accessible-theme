@@ -26,7 +26,7 @@ The comps are published at https://accessible-presets.mission-to-civilize.worker
 
 - `css/tokens.css`, `theme.css`, `content.css`, `presets.css`. They're keyed off attributes on `<html>`, so they need almost no change. The comps used cascade layers (`@layer`); the theme doesn't, so it degrades in browsers without them (DESIGN-BRIEF §10.5). Load the four files with `<link>` tags in that order.
 - `js/theme.js` (the Menu disclosure and accessible toggle cards).
-- `tools/check-contrast.mjs` goes in `tools/` and becomes `npm run test:contrast`.
+- `tools/check-contrast.mjs` goes in `scripts/` and becomes `npm run test:contrast`.
 
 **Don't carry over** (demo only): `css/demo.css`, `js/demo.js`, the Preview settings bar, the inline BOOT script in `partials.mjs`, `tools/build.mjs`, and every `data-demo-*` attribute. The comp photos are demo content for the local Ghost instance, not theme assets. `images/CREDITS.md` has their licenses.
 

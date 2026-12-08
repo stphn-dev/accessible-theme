@@ -1,7 +1,7 @@
 /*
   Preset tokens. Each preset owns its surfaces, text, links and focus color,
   in light and dark (light-dark() pairs). These are fixed and tested by
-  tools/check-contrast.mjs. Accents are user settings; the values here are
+  scripts/check-contrast.mjs. Accents are user settings; the values here are
   only each preset's defaults.
 
   Keep one declaration per line in the form `--name: light-dark(#light, #dark);`,

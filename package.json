@@ -72,7 +72,9 @@
     }
   },
   "scripts": {
-    "test": "gscan . --v6",
+    "test": "npm run test:contrast && npm run test:gscan",
+    "test:contrast": "node scripts/check-contrast.mjs",
+    "test:gscan": "gscan . --v6",
     "ghost:up": "docker compose -f compose.dev.yaml up -d",
     "ghost:down": "docker compose -f compose.dev.yaml down",
     "ghost:reset": "docker compose -f compose.dev.yaml down -v",
