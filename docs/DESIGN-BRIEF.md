@@ -33,8 +33,7 @@ A free, open-source (MIT) Ghost theme for small nonprofits and community groups 
 | Pick a preset (Clear, Warm, Bold) | Set the page background or body text color |
 | Set the primary accent (Ghost's Brand accent color) and a secondary accent | Pick colors for individual elements |
 | Put the header and footer on the brand color | Change font sizes, line height or line length |
-| Pick a typeface style (Modern sans-serif, Classic serif) | Upload fonts |
-| Use Ghost's built-in heading and body font picker | |
+| Use Ghost's built-in heading and body font picker | Upload fonts |
 | Choose Auto, Light only or Dark only for color mode | |
 | Upload a logo for dark mode | |
 
@@ -63,7 +62,7 @@ A setting is added only if it passes all four. There's no target number of setti
 
 ## 6. Typography
 
-- Two styles, both system font stacks with no downloads:
+- Each preset sets its own system font stack, with no downloads: Clear and Bold use the sans-serif stack, Warm uses the serif stack. There's no theme setting for this; Ghost's font picker is the one place to change fonts, so users never see two font controls. The picker changes the font family only; sizes, line height and line length stay locked (below).
   - **Modern sans-serif:** `ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`
   - **Classic serif:** `'Iowan Old Style', 'Palatino Linotype', Palatino, Charter, 'Bitstream Charter', Georgia, Cambria, serif`
 - Support Ghost's built-in font picker through `--gh-font-heading` and `--gh-font-body`, with the theme's stack as the fallback, for example `var(--gh-font-body, var(--theme-font-body))`. Ghost loads those fonts from Bunny Fonts. That third-party request is the user's choice, and the docs say so.
@@ -154,7 +153,7 @@ Automated checks run in CI on every pull request. A failing check blocks the mer
 - **Pages:** every template, plus the kitchen-sink page, which holds every editor card in every variation.
 - **Presets:** Clear, Warm, Bold.
 - **Modes:** light and dark, using `prefers-color-scheme` emulation, plus the Light-only and Dark-only settings.
-- **Settings:** brand-colored header and footer on and off, both typeface styles, and a handful of accent colors from the sweep (including a very light one and a very dark one).
+- **Settings:** brand-colored header and footer on and off, and a handful of accent colors from the sweep (including a very light one and a very dark one).
 - **Widths:** 390 px and 1280 px.
 
 **Also tested in Playwright, beyond axe:**

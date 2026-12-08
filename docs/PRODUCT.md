@@ -25,13 +25,13 @@ A free, MIT-licensed Ghost theme, designed and tested to meet WCAG 2.2 AA, that 
 
 ## Operating Context
 
-- Customization channels: preset (Clear, Warm, Bold), Ghost's Brand accent plus a secondary accent, brand-colored header/footer toggle, typeface style (Modern sans / Classic serif), Ghost font picker, color mode (Auto / Light / Dark), **Publication logo** (real image logos, often not wordmarks, sometimes wide, sometimes square), dark-mode logo, and **Publication cover** image (the main way an org personalizes its home page).
+- Customization channels: preset (Clear, Warm, Bold), Ghost's Brand accent plus a secondary accent, brand-colored header/footer toggle, Ghost font picker, color mode (Auto / Light / Dark), **Publication logo** (real image logos, often not wordmarks, sometimes wide, sometimes square), dark-mode logo, and **Publication cover** image (the main way an org personalizes its home page).
 - Templates: Home, Post, Page, Full-width landing, Narrow text, Tag, Author, Error, plus every Ghost editor card.
 - Full rules live in `DESIGN-BRIEF.md`; it is binding.
 
 ## Capabilities and Constraints
 
-- System font stacks only (Modern sans / Classic serif); Ghost font picker via `--gh-font-heading` / `--gh-font-body`.
+- System font stacks only (sans for Clear and Bold, serif for Warm); Ghost font picker via `--gh-font-heading` / `--gh-font-body`.
 - Locked type scale: body 18–19 px, line height 1.6–1.65, measure ≤ ~70ch.
 - Presets own surfaces, text, links and focus colors in light and dark. Accents are fills only; text on an accent is black or white, whichever contrasts more.
 - One shared HTML structure for all presets; presets differ through CSS only (switched by a class on `<html>`).

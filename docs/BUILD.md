@@ -55,7 +55,7 @@ Each Preview-bar control stands in for something Ghost provides. Every attribute
 | --- | --- |
 | `data-preset` | Custom setting `preset` (select: Clear, Warm, Bold; default Clear), lowercased with `{{#match}}` |
 | `data-color-mode` | Custom setting `color_mode` (select: Auto, Light only, Dark only → `auto` / `light` / `dark`) |
-| `data-type` | Custom setting `typeface_style` (select: Preset default, Modern sans-serif, Classic serif → `default` / `sans` / `serif`). Ghost's own font picker already flows through `--gh-font-body` / `--gh-font-heading` in tokens.css. |
+| `data-type` | Dropped. Each preset keeps its own font stack, and Ghost's font picker (through `--gh-font-body` / `--gh-font-heading` in tokens.css) is the only font control, so users don't see two. Remove the `data-type` rules from tokens.css when porting. |
 | `data-brand-header` | Custom setting `brand_header_footer` (boolean) |
 | `--accent-primary` | `{{@site.accent_color}}`, in an inline `<style>` in `default.hbs` |
 | `--accent-secondary` | Custom setting `secondary_accent` (color) |
@@ -65,7 +65,7 @@ Each Preview-bar control stands in for something Ghost provides. Every attribute
 | `data-demo-cover` | `{{#if @site.cover_image}}` on the homepage hero |
 | `data-demo-feature` | `{{#if feature_image}}` on post and page heroes |
 
-That's six custom settings out of Ghost's limit of 20. Each new one must pass the four tests in DESIGN-BRIEF §4.
+That's five custom settings out of Ghost's limit of 20. Each new one must pass the four tests in DESIGN-BRIEF §4.
 
 ## 6. Decisions already made
 
@@ -97,7 +97,7 @@ Stop after each one with a summary: what changed, side-by-side screenshots, any 
 
 - **M0: Setup and checks.** `package.json` (settings, image sizes, `card_assets`), the folder structure, the CSS and JS from the comps in `assets/`, and local Ghost running with the theme active. Seed the demo content: the Northgate posts, pages, tags, author, navigation and the kitchen-sink page. Set up the automated checks from DESIGN-BRIEF §10 now, so every later milestone runs them:
   - `npm run test:contrast`: the contrast script with the accent sweep (§10.1).
-  - `npm run test:a11y`: Playwright + axe-core (WCAG 2.0, 2.1 and 2.2 A and AA) over the §10.2 matrix: presets, light and dark, the Light-only and Dark-only settings, brand header on and off, both typeface styles, a few sweep accents, 390 and 1280 px. Plus reflow at 320 px and 200% zoom, Tab reachability with a visible focus, reduced motion, and no third-party requests (§10.2–10.3).
+  - `npm run test:a11y`: Playwright + axe-core (WCAG 2.0, 2.1 and 2.2 A and AA) over the §10.2 matrix: presets, light and dark, the Light-only and Dark-only settings, brand header on and off, a few sweep accents, 390 and 1280 px. Plus reflow at 320 px and 200% zoom, Tab reachability with a visible focus, reduced motion, and no third-party requests (§10.2–10.3).
   - `npm test` runs gscan and both of the above.
   - `npm run ghost:seed`: one script that sets up a fresh Ghost through its setup and Admin APIs. It creates a throwaway local admin, activates the theme, imports the demo content and navigation, and can switch custom theme settings (`/ghost/api/admin/custom_theme_settings/`) so the tests can walk the settings matrix. Local setup and CI both use it, so nobody sets Ghost up by hand.
   - **GitHub Actions** (`.github/workflows/check.yml`), on every pull request and on pushes to `main`:
