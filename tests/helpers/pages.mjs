@@ -1,4 +1,4 @@
-// One URL per template, from the Northgate demo content (../accessible-theme-demo).
+// One URL per template, from the Northgate demo content (demo/).
 // `pending` names a template the theme doesn't have yet: until it exists, Ghost
 // serves its own page, and the test is skipped instead of failing on Ghost's markup.
 
