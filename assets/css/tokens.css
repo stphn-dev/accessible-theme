@@ -227,9 +227,7 @@
   }
   /* Light only: no dark form controls or scrollbars on a light page. */
   :root[data-color-mode] { color-scheme: light; }
-  /* Always the light logo. Unlayered, so it beats the layered theme.css rules. */
-  .logo-light { display: block; }
-  .logo-dark { display: none; }
+  /* The logo rule for this fallback is in theme.css, after the logo rules. */
 
   /* Before color-mix() (Safari 16.2, Chrome 111, Firefox 113): tinted
      fields use the alternate ground, which passes with every text color. */

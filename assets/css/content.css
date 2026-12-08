@@ -5,7 +5,6 @@
   the Ghost version in use when porting to Handlebars.
 */
 
-@layer content {
 
   /* ---------- Content grid: main, wide and full widths ---------- */
   .gh-content {
@@ -315,11 +314,9 @@
   .footnotes { font-size: 1rem; color: var(--muted); border-top: var(--rule) solid var(--hair); padding-top: var(--space-l); }
   .footnotes ol { padding-left: 1.4em; }
   sup a { padding-inline: 2px; }
-}
 
 /* Ghost's button-style cards speak the sign vocabulary: a drawn arrow tile,
    cut out of a square in the button's text color. */
-@layer content {
   :is(.kg-btn, .kg-header-card-button, .kg-cta-button) {
     gap: var(--space-m);
     padding-right: var(--space-xs);
@@ -341,4 +338,3 @@
     :is(.kg-btn, .kg-header-card-button, .kg-cta-button):hover::after { transform: none; }
   }
   .kg-product-card-button { justify-content: space-between; }
-}

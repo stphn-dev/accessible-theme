@@ -7,7 +7,6 @@
   Bold:  highway signage. Square, heavy, thick bars, full-bleed, giant rows.
 */
 
-@layer preset {
 
   /* ================================================== CLEAR
      Tinted fields: the accent arrives as soft washes of area (the hero sign,
@@ -92,7 +91,8 @@
   /* Framed editor cards and the footer: keylines, not ink frames. */
   [data-preset="clear"] :is(.kg-toggle-card, .kg-file-card-container, .kg-product-card-container, .kg-cta-card, .kg-bookmark-container) { border: 1px solid var(--keyline); }
   [data-preset="clear"] .kg-toggle-card { background: var(--bg); }
-  [data-preset="clear"] .site-footer { border-top: 1px solid var(--keyline); }
+  /* :root so it also wins over the brand header's edge (theme.css). */
+  :root[data-preset="clear"] .site-footer { border-top: 1px solid var(--keyline); }
 
   /* ================================================== WARM
      Parks signage: stone ground, whole fields of routed forest green,
@@ -211,7 +211,8 @@
   }
   [data-preset="bold"] h1 { letter-spacing: -0.025em; line-height: 1.02; }
   [data-preset="bold"] h2 { letter-spacing: -0.02em; }
-  [data-preset="bold"] .site-header { border-bottom: var(--rule-strong) solid var(--text); }
+  /* :root so the bar also stays under the brand header (theme.css). */
+  :root[data-preset="bold"] .site-header { border-bottom: var(--rule-strong) solid var(--text); }
   [data-preset="bold"] .site-nav a { font-weight: 800; }
   [data-preset="bold"] .sign { font-weight: 800; }
   [data-preset="bold"] .sign .sign-arrow { border-radius: 0; }
@@ -263,14 +264,11 @@
   [data-preset="bold"] .signup-band .input { border-color: var(--on-secondary); }
   [data-preset="bold"] .site-footer { border-top-width: var(--rule-strong); background: var(--bg); }
   [data-preset="bold"] .wayfinder { background: var(--bg); border-bottom: 2px solid var(--text); }
-}
 
 /* ============================================================ utilities
    Last of all the CSS, so a utility class always wins over the component
    and preset rules above it. */
-@layer utilities {
   .muted { color: var(--muted); }
   .mt-l { margin-top: var(--space-l); }
   .mt-xl { margin-top: var(--space-xl); }
   [hidden] { display: none !important; }
-}

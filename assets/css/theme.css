@@ -4,10 +4,7 @@
   Components use role tokens only (--bg, --text, --primary, --on-primary…).
 */
 
-@layer reset, base, layout, components, content, preset, utilities;
-
 /* ============================================================ reset */
-@layer reset {
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
@@ -17,10 +14,8 @@
   input, button, textarea, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
   table { border-collapse: collapse; }
-}
 
 /* ============================================================ base */
-@layer base {
   :root {
     --h1: clamp(2.125rem, 1.55rem + 2.4vw, 3.25rem);
     --h1-hero: clamp(2.25rem, 1.45rem + 3.4vw, 3.75rem);
@@ -76,7 +71,7 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
-  a:hover { text-decoration-thickness: 2px; }
+  a:where(:hover) { text-decoration-thickness: 2px; }
 
   :focus-visible {
     outline: 3px solid var(--focus-ring);
@@ -98,10 +93,8 @@
       scroll-behavior: auto !important;
     }
   }
-}
 
 /* ============================================================ layout */
-@layer layout {
   .container,
   .reading,
   .narrow {
@@ -111,20 +104,14 @@
   .reading { width: min(100% - 2 * var(--gutter), var(--reading)); }
   .narrow { width: min(100% - 2 * var(--gutter), var(--narrow)); }
 
-  @media (min-width: 43.75em) and (max-width: 68.6875em) {
-    :root { --container: 44rem; --reading: 40rem; --narrow: 35rem; --wide: 44rem; }
-  }
-
   .section { margin-block: var(--space-3xl); }
   @media (min-width: 68.75em) {
     .section { margin-block: var(--space-4xl); }
   }
 
   .stack > * + * { margin-top: var(--space-m); }
-}
 
 /* ============================================================ components */
-@layer components {
 
   /* ---------- Skip link ---------- */
   .skip-link {
@@ -281,6 +268,12 @@
   @media (prefers-color-scheme: dark) {
     :root[data-color-mode="auto"] .logo-light { display: none; }
     :root[data-color-mode="auto"] .logo-dark { display: block; }
+  }
+  /* Browsers without light-dark() always get light mode (tokens.css), so
+     always the light logo. Same weight as the rules above, and later. */
+  @supports not (color: light-dark(#000, #fff)) {
+    :root[data-color-mode] .logo-light { display: block; }
+    :root[data-color-mode] .logo-dark { display: none; }
   }
 
   .site-nav ul { display: flex; gap: var(--space-2xs); }
@@ -793,10 +786,8 @@
 
   /* ---------- Error page ---------- */
   .error-sign { margin-block: var(--space-2xl) var(--space-3xl); }
-}
 
 /* ============================================================ archive extras */
-@layer components {
   .archive-lead { margin-bottom: var(--space-2xl); }
   @media (min-width: 68.75em) {
     .archive-lead .post-card--feature {
@@ -812,10 +803,8 @@
   }
   .section-head .archive-count { flex-basis: auto; }
   .archive-header + .section { margin-top: var(--space-xl); }
-}
 
 /* ============================================================ bulletin notices */
-@layer components {
   .notices { display: grid; border-top: var(--rule-strong) solid var(--text); }
   .notices > li { border-bottom: var(--rule) solid var(--hair); }
   .notice {
@@ -866,4 +855,3 @@
     .notice--lead .notice-date { grid-row: 1 / span 4; }
     .notice--lead .post-card-title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
   }
-}
