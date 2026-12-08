@@ -39,7 +39,7 @@ The comps are published at https://accessible-presets.mission-to-civilize.worker
 | `index.html` | `home.hbs` | The homepage only. `index.hbs` is the paginated post list (`/page/2/`), built from the same notices. |
 | `post.html` | `post.hbs` | |
 | `page.html` | `page.hbs` | |
-| `landing.html` | `custom-landing.hbs` *(name: see section 9)* | Page hero from the page's own title, excerpt and featured image, then full-width editor content |
+| `landing.html` | `custom-landing.hbs` | Page hero from the page's own title, excerpt and featured image, then full-width editor content |
 | `narrow.html` | `custom-narrow.hbs` | "On this page" box: see section 9 |
 | `tag.html` | `tag.hbs` | |
 | `author.html` | `author.hbs` | |
@@ -117,7 +117,7 @@ Stop after each one with a summary: what changed, side-by-side screenshots, any 
 
 ## 9. Open questions (ask, don't decide)
 
-1. **Landing template name.** DESIGN-BRIEF §8 says `custom-full-width.hbs`, with no title block. The comps say `custom-landing.hbs`, with a page hero from the page's title, excerpt and featured image. Which name, and should the hero be optional?
+1. **Landing template name.** *Decided:* `custom-landing.hbs`. The hero is optional through the page's "Show title and feature image" switch (DESIGN-BRIEF §8).
 2. **Homepage content.** The hero lede, the door plates (hours, address, delivery) and the directory routes are hard-coded in the comp. Where do they live in Ghost: a `home` page read with `{{#get}}`, secondary navigation for the directory, custom settings, or the editor? This affects how many settings remain.
 3. **"On this page" on narrow pages.** Handlebars can't read the content's headings. The options are a small progressive-enhancement script (the page works without it; the box only appears with JS) or a box the editor writes by hand.
 4. **Header action.** The comp's header sign is "Subscribe" (Portal). Should it hide when members are off (`@site.members_enabled`), and can an org relabel it?

@@ -98,7 +98,7 @@ The comps are drawn at three widths: **390 px (mobile), 768 px (tablet) and 1280
 | Home | `home.hbs` / `index.hbs` | Hero, key info, what the organization does, latest posts, newsletter signup |
 | Post | `post.hbs` | Article with author, date, feature image, related posts and signup |
 | Page (default) | `page.hbs` | Title, intro and content in the reading column |
-| Page (full-width landing) | `custom-full-width.hbs` | No title block. Built entirely from editor cards |
+| Page (landing) | `custom-landing.hbs` (listed as "Landing" in Ghost) | A page hero from the page's own title, excerpt and featured image, then full-width editor cards. The hero follows the page's "Show title and feature image" switch: turned off, the page is built entirely from editor cards |
 | Page (narrow text) | `custom-narrow.hbs` | Policies and long text, with an optional "On this page" box |
 | Tag archive | `tag.hbs` | Tag name, description, posts, pagination |
 | Author archive | `author.hbs` | Photo, name, role, bio, links, posts |
