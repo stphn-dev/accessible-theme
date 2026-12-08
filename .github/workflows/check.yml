@@ -30,6 +30,9 @@ jobs:
     name: Accessibility
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write # To post the report on the pull request.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -48,6 +51,28 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run ghost:seed
       - run: npm run test:a11y
+      # The report goes on the run's summary page and, for a pull request, in a
+      # comment that each run updates.
+      - name: Write the report
+        if: ${{ !cancelled() }}
+        run: |
+          node scripts/ci-report.mjs > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        # Pull requests from forks get a read-only token; don't fail the job over the comment.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then
+            # Only update an earlier failure comment; don't comment on a clean pass.
+            gh pr comment "$PR" --edit-last --body-file report.md || true
+          else
+            gh pr comment "$PR" --edit-last --create-if-none --body-file report.md
+          fi
       - name: Ghost's logs
         if: failure()
         run: docker compose -f compose.dev.yaml logs ghost

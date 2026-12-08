@@ -11,7 +11,10 @@ export default defineConfig({
   workers: 1,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  // In CI, the JSON results feed scripts/ci-report.mjs, which writes the PR comment.
+  reporter: process.env.CI
+    ? [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]]
+    : 'list',
   use: {
     ...devices['Desktop Chrome'],
     baseURL: process.env.GHOST_URL || 'http://localhost:2369',
