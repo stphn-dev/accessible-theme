@@ -99,7 +99,14 @@ Stop after each one with a summary: what changed, side-by-side screenshots, any 
   - `npm run test:contrast`: the contrast script with the accent sweep (§10.1).
   - `npm run test:a11y`: Playwright + axe-core (WCAG 2.0, 2.1 and 2.2 A and AA) over the §10.2 matrix: presets, light and dark, the Light-only and Dark-only settings, brand header on and off, both typeface styles, a few sweep accents, 390 and 1280 px. Plus reflow at 320 px and 200% zoom, Tab reachability with a visible focus, reduced motion, and no third-party requests (§10.2–10.3).
   - `npm test` runs gscan and both of the above.
-  - CI on pull requests runs `npm test`; a failure blocks the merge.
+  - `npm run ghost:seed`: one script that sets up a fresh Ghost through its setup and Admin APIs. It creates a throwaway local admin, activates the theme, imports the demo content and navigation, and can switch custom theme settings (`/ghost/api/admin/custom_theme_settings/`) so the tests can walk the settings matrix. Local setup and CI both use it, so nobody sets Ghost up by hand.
+  - **GitHub Actions** (`.github/workflows/check.yml`), on every pull request and on pushes to `main`:
+    - A fast job with no Ghost: `npm ci`, gscan, and the contrast script.
+    - An accessibility job: start Ghost 6 in Docker with the theme mounted, wait until it responds, run `npm run ghost:seed`, install Playwright's Chromium (cached), and run `npm run test:a11y`. If it fails, upload the Playwright report and screenshots as artifacts so the failure can be seen without rerunning it locally.
+    - Split the accessibility job by preset (a matrix of Clear, Warm and Bold) if one run gets slow.
+    - `permissions: contents: read`, actions pinned to a version, and no secrets: the admin account exists only inside the job.
+    - Report in the M0 summary how long each job takes.
+  - A failure blocks the merge once the maintainer makes both jobs required checks in the repo's branch protection settings. That step is the maintainer's: list it in the M0 summary.
   Start the page list with whatever exists; each milestone adds its templates to it.
 - **M1: Shell.** `default.hbs` with the `<html>` attributes from settings, the accent `<style>`, skip link, header with logo states and the Menu disclosure, footer, signup band, wayfinder. Brand header on and off.
 - **M2: Post and page.** `post.hbs`, `page.hbs`, featured image on and off, related posts ("Keep reading" directory), every editor card on the kitchen-sink page in every preset.
