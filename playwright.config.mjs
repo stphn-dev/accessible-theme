@@ -8,6 +8,7 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 
 export default defineConfig({
   testDir: 'tests',
+  globalSetup: './tests/global-setup.mjs',
   workers: 1,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,

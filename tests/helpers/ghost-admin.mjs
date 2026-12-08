@@ -4,7 +4,10 @@
 const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2369';
 const API = `${GHOST_URL}/ghost/api/admin`;
 
-let cookie = '';
+// Ghost allows 100 sign-ins an hour, and Playwright starts a new worker after
+// every failed test. So tests/global-setup.mjs signs in once and hands the
+// session to every worker in GHOST_SESSION_COOKIE.
+let cookie = process.env.GHOST_SESSION_COOKIE || '';
 
 /** @param {string} method @param {string} path @param {unknown} [body] */
 async function api(method, path, body) {
@@ -26,14 +29,16 @@ async function api(method, path, body) {
   try { return text ? JSON.parse(text) : {}; } catch { return {}; }
 }
 
-async function signIn() {
-  if (cookie) return;
+/** Signs in unless already signed in. @returns {Promise<string>} the session cookie */
+export async function signIn() {
+  if (cookie) return cookie;
   const username = process.env.GHOST_ADMIN_EMAIL;
   const password = process.env.GHOST_ADMIN_PASSWORD;
   if (!username || !password) {
     throw new Error('Set GHOST_ADMIN_EMAIL and GHOST_ADMIN_PASSWORD (see tests/README.md).');
   }
   await api('POST', '/session/', { username, password });
+  return cookie;
 }
 
 /** The theme's custom settings as { key: value }. @returns {Promise<Record<string, unknown>>} */
