@@ -195,7 +195,7 @@
     color: var(--text);
     text-decoration: none;
   }
-  @media (min-width: 43.75em) { .kg-bookmark-container { grid-template-columns: 1fr 200px; } }
+  @media (min-width: 43.75em) { .kg-bookmark-container { grid-template-columns: 1fr 12.5rem; } }
   .kg-bookmark-container:hover { background: var(--alt); }
   .kg-bookmark-container:hover .kg-bookmark-title { text-decoration: underline; }
   .kg-bookmark-content { padding: var(--space-l); display: grid; gap: var(--space-xs); align-content: start; }
@@ -282,7 +282,7 @@
   }
   .kg-cta-card.kg-cta-bg-grey { background: var(--alt); border-color: var(--hair); }
   .kg-cta-content { display: grid; gap: var(--space-l); padding: var(--space-xl); }
-  @media (min-width: 43.75em) { .kg-cta-minimal .kg-cta-content { grid-template-columns: 160px 1fr; align-items: start; } }
+  @media (min-width: 43.75em) { .kg-cta-minimal .kg-cta-content { grid-template-columns: 10rem 1fr; align-items: start; } }
   .kg-cta-image-container img { width: 100%; border-radius: var(--radius-m); aspect-ratio: 1; object-fit: cover; }
   .kg-cta-content-inner { display: grid; gap: var(--space-m); justify-items: start; }
   .kg-cta-text > * + * { margin-top: 0.6em; }

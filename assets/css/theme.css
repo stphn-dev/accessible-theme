@@ -834,7 +834,7 @@
     row-gap: var(--space-xs);
     padding-block: var(--space-l);
   }
-  @media (min-width: 43.75em) { .notice { grid-template-columns: 88px minmax(0, 1fr); } }
+  @media (min-width: 43.75em) { .notice { grid-template-columns: 5.5rem minmax(0, 1fr); } }
   .notice > :not(.notice-date, .notice-media) { grid-column: 2; }
   .notice-date {
     grid-column: 1;
