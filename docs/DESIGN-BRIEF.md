@@ -174,7 +174,17 @@ Automated checks run in CI on every pull request. A failing check blocks the mer
 - **Keyboard only:** complete real tasks (subscribe, open the menu, use toggles, page through archives) without a mouse.
 - **Screen readers:** VoiceOver on macOS and iOS, and NVDA on Windows. Check headings, landmarks, link names, form labels and errors, and toggle cards.
 - **Real content:** long titles, missing feature images, posts without excerpts, very long navigation.
+- **An older browser:** an iPhone on iOS 16 or another browser without `light-dark()`. The page must be readable and usable in light mode (§10.5).
 - **Disabled testers:** before v1.0 and whenever possible after. Their feedback outranks any automated result.
+
+### 10.5 Browser support
+
+Some visitors can't update their browser: an older iPhone stuck on iOS 16, or a hand-me-down computer. Browser support is part of accessibility, so the policy is:
+
+- **Current browsers get the full design.** The CSS relies on features that became widely available between 2022 and 2024: cascade layers (`@layer`), `color-mix()`, `:has()` and `light-dark()`. Newer features, like `contrast-color()`, are used only as enhancements behind `@supports`.
+- **Older browsers get a readable, usable page in light mode.** A fallback block at the end of `tokens.css` sets each preset's light colors when `light-dark()` isn't supported, and uses the alternate ground for tinted fields when `color-mix()` isn't either. The page won't look exactly as designed, but text, links, focus and controls keep the same tested contrast.
+- **Sizes follow the visitor's browser text size.** Type and spacing are in `rem` and breakpoints in `em`, so a larger default font size enlarges the page and switches to narrower layouts sooner. Lines, corner radii and tap-target minimums stay in `px`.
+- **Don't add a feature newer than this baseline** for anything that affects reading or using the page, unless it has a fallback that meets the same bar.
 
 ## 11. Documentation and wording
 
