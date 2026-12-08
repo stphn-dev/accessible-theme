@@ -1,0 +1,51 @@
+{{!--
+  "You are here": the breadcrumb at the top of posts, pages, tag and author
+  pages. Builds its trail from Ghost's context, so templates just include it.
+  Posts: Home › primary tag › title. Pages: Home › title. Tag and author
+  pages: Home › name. The "You are here" label is visual only; screen readers
+  get the nav's own name.
+--}}
+<nav class="wayfinder" aria-label="Breadcrumb">
+  <div class="container">
+    <ol role="list">
+      <li class="you-are-here" aria-hidden="true">You are here</li>
+      <li>
+        <a href="{{@site.url}}">Home</a>
+      </li>
+
+      {{#is "post"}}
+        {{#primary_tag}}
+          <li>
+            <a href="{{url}}">{{name}}</a>
+          </li>
+        {{/primary_tag}}
+        <li aria-current="page">
+          <span>{{title}}</span>
+        </li>
+      {{/is}}
+
+      {{#is "page"}}
+        <li aria-current="page">
+          <span>{{title}}</span>
+        </li>
+      {{/is}}
+
+      {{#is "tag"}}
+        {{#tag}}
+          <li aria-current="page">
+            <span>{{name}}</span>
+          </li>
+        {{/tag}}
+      {{/is}}
+
+      {{#is "author"}}
+        {{!-- "with author", because gscan flags the author block helper as deprecated. --}}
+        {{#with author}}
+          <li aria-current="page">
+            <span>{{name}}</span>
+          </li>
+        {{/with}}
+      {{/is}}
+    </ol>
+  </div>
+</nav>
