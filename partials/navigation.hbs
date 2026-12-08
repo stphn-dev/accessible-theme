@@ -1,0 +1,8 @@
+{{!-- Overrides Ghost's {{navigation}} markup: a plain list, with the current page marked. --}}
+<ul role="list">
+  {{#foreach navigation}}
+    <li>
+      <a href="{{url absolute="true"}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a>
+    </li>
+  {{/foreach}}
+</ul>

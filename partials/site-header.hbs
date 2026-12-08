@@ -1,0 +1,33 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <div data-brand-slot>
+      {{> brand}}
+    </div>
+
+    {{#if @site.navigation}}
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        {{navigation}}
+      </nav>
+    {{/if}}
+
+    <div class="header-actions">
+      {{#if @site.members_enabled}}
+        {{!-- Portal opens on click. Without JavaScript, the link goes to the signup band. --}}
+        {{#if @member}}
+          <a class="sign sign--plain" href="#/portal/account" data-portal="account">Account</a>
+        {{else}}
+          <a class="sign sign--plain" href="#subscribe" data-portal="signup">Subscribe</a>
+        {{/if}}
+      {{/if}}
+
+      {{#if @site.navigation}}
+        {{!-- Only shown on small screens, and only with JavaScript (theme.js). --}}
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          {{> "icons/menu" class="icon-open"}}
+          {{> "icons/close" class="icon-close"}}
+          Menu
+        </button>
+      {{/if}}
+    </div>
+  </div>
+</header>

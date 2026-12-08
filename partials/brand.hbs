@@ -1,0 +1,20 @@
+{{!--
+  The site's logo, linking home. Used in the header and the footer.
+  An uploaded logo is assumed to include its wordmark, so the site title is
+  only shown when there's no logo. With a dark-mode logo set, the two swap
+  with the color mode (theme.css).
+--}}
+{{#if @site.logo}}
+  <a class="brand brand-logo" href="{{@site.url}}">
+    {{#if @custom.logo_dark}}
+      <img class="logo-light" src="{{img_url @site.logo size="m"}}" alt="{{@site.title}}">
+      <img class="logo-dark" src="{{img_url @custom.logo_dark size="m"}}" alt="{{@site.title}}">
+    {{else}}
+      <img src="{{img_url @site.logo size="m"}}" alt="{{@site.title}}">
+    {{/if}}
+  </a>
+{{else}}
+  <a class="brand brand-wordmark" href="{{@site.url}}">
+    <span class="brand-name">{{@site.title}}</span>
+  </a>
+{{/if}}

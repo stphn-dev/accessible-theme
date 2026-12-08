@@ -33,7 +33,13 @@
     {{ghost_head}}
   </head>
   <body class="{{body_class}}">
-    {{{body}}}
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {{> site-header}}
+
+    <main id="main" tabindex="-1">
+      {{{body}}}
+    </main>
 
     {{ghost_foot}}
   </body>
