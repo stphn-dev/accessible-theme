@@ -3,21 +3,14 @@
 // defaults; the kitchen-sink tier varies them.
 import { test } from '@playwright/test';
 import { expectNoAxeViolations } from './helpers/axe.mjs';
-import { getSettings, setSettings } from './helpers/ghost-admin.mjs';
 import { MODES, PAGES, PRESETS, WIDTHS } from './helpers/pages.mjs';
+import { restoreSettingsAfterAll, usePreset } from './helpers/settings.mjs';
 
-/** @type {Record<string, unknown>} */
-let original = {};
-test.beforeAll(async () => { original = await getSettings(); });
-test.afterAll(async () => {
-  await setSettings({ preset: original.preset, color_mode: original.color_mode, brand_header_footer: original.brand_header_footer });
-});
+restoreSettingsAfterAll();
 
 for (const preset of PRESETS) {
   test.describe(preset, () => {
-    test.beforeAll(async () => {
-      await setSettings({ preset, color_mode: 'Auto', brand_header_footer: false });
-    });
+    usePreset(preset);
 
     for (const mode of MODES) {
       for (const width of WIDTHS) {

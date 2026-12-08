@@ -19,3 +19,4 @@ The tests change the theme's settings in Ghost while they run, and put the prese
 ## The matrix
 
 - **Tier 1** (`axe.spec.mjs`): every template × Clear, Warm and Bold × light and dark × 390 and 1280 px.
+- **Tier 2** (`page-checks.spec.mjs`): every template × Clear, Warm and Bold, with default settings. No sideways scrolling at 320 px (400% zoom) or 640 px (200% zoom); every control reachable by Tab with a visible focus ring, on the control or its card; nothing moves with reduced motion on; and no requests to other sites, except Ghost's own Portal and search scripts.
