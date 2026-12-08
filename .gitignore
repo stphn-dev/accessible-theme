@@ -4,3 +4,8 @@ node_modules/
 
 # Local build handoff notes (not part of the theme)
 docs/handoff/
+
+# Local test login and Playwright output
+.env
+test-results/
+playwright-report/

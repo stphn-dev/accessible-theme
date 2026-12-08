@@ -72,9 +72,10 @@
     }
   },
   "scripts": {
-    "test": "npm run test:contrast && npm run test:gscan",
+    "test": "npm run test:contrast && npm run test:gscan && npm run test:a11y",
     "test:contrast": "node scripts/check-contrast.mjs",
     "test:gscan": "gscan . --v6",
+    "test:a11y": "playwright test",
     "ghost:up": "docker compose -f compose.dev.yaml up -d",
     "ghost:down": "docker compose -f compose.dev.yaml down",
     "ghost:reset": "docker compose -f compose.dev.yaml down -v",
@@ -82,6 +83,8 @@
     "ghost:logs": "docker compose -f compose.dev.yaml logs -f ghost"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "gscan": "^6.7.0"
   }
 }
