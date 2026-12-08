@@ -61,7 +61,7 @@
   --rule-strong: 2px;
   --heading-weight: 650;
   --display-weight: 700;
-  --body-size: 18px;
+  --body-size: 1.125rem;
   --body-leading: 1.6;
   --tint-light: 9%;
   --tint-dark: 20%;
@@ -87,7 +87,7 @@
   --rule-strong: 3px;
   --heading-weight: 700;
   --display-weight: 700;
-  --body-size: 19px;
+  --body-size: 1.1875rem;
   --body-leading: 1.65;
   --tint-light: 10%;
   --tint-dark: 20%;
@@ -113,7 +113,7 @@
   --rule-strong: 6px;
   --heading-weight: 800;
   --display-weight: 850;
-  --body-size: 19px;
+  --body-size: 1.1875rem;
   --body-leading: 1.6;
   --tint-light: 14%;
   --tint-dark: 18%;
