@@ -105,4 +105,4 @@ Commits are small and signed off (`git commit -s`), under the [Developer Certifi
 
 ## License
 
-MIT
+[MIT](LICENSE)
