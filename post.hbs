@@ -54,5 +54,26 @@
     <div class="gh-content section">
       {{content}}
     </div>
+
+    {{!-- "stack" spaces out the plates when a post has more than one author. --}}
+    <footer class="reading section stack">
+      {{#foreach authors}}
+        <div class="plate">
+          <div class="plate-body author-plate">
+            {{#if profile_image}}
+              <img src="{{img_url profile_image size="xs"}}" alt="" width="80" height="80">
+            {{/if}}
+            <div>
+              <h2>
+                <a href="{{url}}">{{name}}</a>
+              </h2>
+              {{#if bio}}
+                <p>{{bio}}</p>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      {{/foreach}}
+    </footer>
   </article>
 {{/post}}
