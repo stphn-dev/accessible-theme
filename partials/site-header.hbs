@@ -4,12 +4,6 @@
       {{> brand}}
     </div>
 
-    {{#if @site.navigation}}
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        {{navigation}}
-      </nav>
-    {{/if}}
-
     <div class="header-actions">
       {{#if @site.members_enabled}}
         {{!-- Portal opens on click. Without JavaScript, the link goes to the signup band. --}}
@@ -29,5 +23,13 @@
         </button>
       {{/if}}
     </div>
+
+    {{!-- After the Menu button, so the opened menu comes right after it for
+         keyboard and screen reader users. CSS keeps it beside the logo on wide screens. --}}
+    {{#if @site.navigation}}
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        {{navigation}}
+      </nav>
+    {{/if}}
   </div>
 </header>
