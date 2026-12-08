@@ -307,7 +307,7 @@ Each preset owns a fixed neutral set (page, alternate ground, text, muted, borde
 
 ## Layout
 
-A centered container (1120px max; 704px between 700px and 1099px) with fluid gutters of 20px, 32px from 700px and 40px from 1100px. Reading text sits in a 680px column (640px tablet), narrow pages in 600px, wide images at 960px, full-width images edge to edge. Every section aligns to either the container or the reading column, never both.
+A centered container (1120px max) with fluid gutters of 20px, 32px from 700px and 40px from 1100px. Tablet uses the desktop widths, capped by the screen. Reading text sits in a 680px column, narrow pages in 600px, wide images at 960px, full-width images edge to edge. Every section aligns to either the container or the reading column, never both.
 
 Breakpoints are 700px and 1100px. Sections are separated by 64px, 96px from 1100px. Spacing runs on a 4/8/12/16/24/32/48/64/96px scale. Desktop compositions use asymmetric 7fr/5fr splits (door plates, bulletin, hero without cover, archive lead) and 4fr/8fr in the footer.
 

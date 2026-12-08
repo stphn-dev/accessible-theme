@@ -76,10 +76,10 @@ The comps are drawn at three widths: **390 px (mobile), 768 px (tablet) and 1280
 | | Mobile | Tablet | Desktop |
 | --- | --- | --- | --- |
 | Side gutters | 20 px | 32 px | 40 px minimum |
-| Page container (header, grids, bands, footer) | full width | 704 px | 1,120 px max, centered |
-| Reading column | full width | 640 px | 680 px |
-| Narrow text layout | full width | 560 px | 600 px |
-| Wide images | text width | 704 px | 960 px |
+| Page container (header, grids, bands, footer) | full width | full width | 1,120 px max, centered |
+| Reading column | full width | 680 px | 680 px |
+| Narrow text layout | full width | 600 px | 600 px |
+| Wide images | text width | container width | 960 px |
 | Full-width images | edge to edge | edge to edge | edge to edge |
 
 **Alignment rule:** every section lines up with either the page container or the reading column. Never mix the two within a section.
@@ -181,7 +181,7 @@ Automated checks run in CI on every pull request. A failing check blocks the mer
 
 Some visitors can't update their browser: an older iPhone stuck on iOS 16, or a hand-me-down computer. Browser support is part of accessibility, so the policy is:
 
-- **Current browsers get the full design.** The CSS relies on features that became widely available between 2022 and 2024: cascade layers (`@layer`), `color-mix()`, `:has()` and `light-dark()`. Newer features, like `contrast-color()`, are used only as enhancements behind `@supports`.
+- **Current browsers get the full design.** The CSS relies on features that became widely available between 2022 and 2024: `color-mix()`, `:has()` and `light-dark()`. It doesn't use cascade layers (`@layer`): a browser without them ignores every layered rule, which leaves a page with no styles at all. The stylesheets load in order (tokens, theme, content, presets) and that order, with plain selector specificity, decides which rule wins. Newer features, like `contrast-color()`, are used only as enhancements behind `@supports`.
 - **Older browsers get a readable, usable page in light mode.** A fallback block at the end of `tokens.css` sets each preset's light colors when `light-dark()` isn't supported, and uses the alternate ground for tinted fields when `color-mix()` isn't either. The page won't look exactly as designed, but text, links, focus and controls keep the same tested contrast.
 - **Sizes follow the visitor's browser text size.** Type and spacing are in `rem` and breakpoints in `em`, so a larger default font size enlarges the page and switches to narrower layouts sooner. Lines, corner radii and tap-target minimums stay in `px`.
 - **Don't add a feature newer than this baseline** for anything that affects reading or using the page, unless it has a fallback that meets the same bar.

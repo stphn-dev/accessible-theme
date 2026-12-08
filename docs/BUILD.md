@@ -24,7 +24,7 @@ The comps are published at https://accessible-presets.mission-to-civilize.worker
 
 **Carry over as-is**, into `assets/`:
 
-- `css/tokens.css`, `theme.css`, `content.css`, `presets.css`. They're already layered (`@layer reset, base, layout, components, content, preset, utilities`) and keyed off attributes on `<html>`, so they need almost no change.
+- `css/tokens.css`, `theme.css`, `content.css`, `presets.css`. They're keyed off attributes on `<html>`, so they need almost no change. The comps used cascade layers (`@layer`); the theme doesn't, so it degrades in browsers without them (DESIGN-BRIEF §10.5). Load the four files with `<link>` tags in that order.
 - `js/theme.js` (the Menu disclosure and accessible toggle cards).
 - `tools/check-contrast.mjs` goes in `tools/` and becomes `npm run test:contrast`.
 
