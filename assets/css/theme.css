@@ -372,7 +372,7 @@ time, .num { font-variant-numeric: tabular-nums; }
   padding: 0.375rem 0.625rem;
   border-radius: var(--radius-m);
 }
-:root[data-brand-header="on"] :is(.site-footer) :is(.footer-col li + li, .footer-bottom, .footer-top) { border-color: color-mix(in srgb, var(--on-primary) 40%, transparent); }
+:root[data-brand-header="on"] :is(.site-footer) :is(.footer-nav li, .footer-bottom, .footer-top) { border-color: color-mix(in srgb, var(--on-primary) 40%, transparent); }
 :root[data-brand-header="on"] .site-nav.is-open, :root[data-brand-header="on"] .site-nav.is-open li + li { border-color: color-mix(in srgb, var(--on-primary) 40%, transparent); }
 
 /* ---------- Wayfinder: "You are here" breadcrumb ---------- */
@@ -774,11 +774,12 @@ main:has(> .gh-content:last-child > .kg-signup-card:last-child) + .site-footer {
 .footer-brand { display: grid; gap: var(--space-m); align-content: start; }
 .footer-brand .brand { margin-right: 0; justify-self: start; }
 .footer-brand address { font-style: normal; line-height: 1.5; }
-.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); }
-@media (min-width: 68.75em) { .footer-cols { grid-template-columns: repeat(3, 1fr); } }
-.footer-col h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: var(--space-xs); }
-.footer-col a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text); }
-.footer-col li + li { border-top: var(--rule) solid var(--hair); }
+/* Ghost's secondary navigation is one flat list, so it flows into columns.
+   A keyline under every item, so each column looks the same. */
+.footer-nav ul { columns: 2; column-gap: var(--space-l); }
+@media (min-width: 68.75em) { .footer-nav ul { columns: 3; } }
+.footer-nav li { break-inside: avoid; border-bottom: var(--rule) solid var(--hair); }
+.footer-nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text); }
 .footer-bottom {
   display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l);
   padding-block: var(--space-l);

@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div data-brand-slot>
+          {{> brand}}
+        </div>
+      </div>
+
+      {{!-- Ghost's secondary navigation, as one list that flows into columns. --}}
+      {{#if @site.secondary_navigation}}
+        <nav class="footer-nav" aria-label="Footer">
+          {{navigation type="secondary"}}
+        </nav>
+      {{/if}}
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{date format="YYYY"}} {{@site.title}}</p>
+      <p>Published with Ghost</p>
+    </div>
+  </div>
+</footer>
