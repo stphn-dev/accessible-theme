@@ -1,0 +1,266 @@
+/*
+  Preset treatments. Same markup for every preset; each preset changes
+  composition, shape and type treatment here.
+
+  Clear: tinted fields. Soft accent washes, 1px keylines, moderate weight.
+  Warm:  parks signage. Green fields, routed sign tiles, ochre blazes, serif.
+  Bold:  highway signage. Square, heavy, thick bars, full-bleed, giant rows.
+*/
+
+@layer preset {
+
+  /* ================================================== CLEAR
+     Tinted fields: the accent arrives as soft washes of area (the hero sign,
+     plate heads, directory rows, the wayfinder and signup band) drawn with
+     crisp 1px keylines. Moderate weight, small corners. Clear is the calm,
+     precise preset; Bold owns solid mass. */
+  :root[data-preset="clear"] {
+    --h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+    --h1-hero: clamp(2.375rem, 1.45rem + 3.9vw, 4rem);
+    --h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    /* Keyline: the accent mixed toward the text color, so it reads on the tint. */
+    --keyline: color-mix(in srgb, var(--primary) 45%, var(--bg));
+  }
+  [data-preset="clear"] :is(h1, h2) { letter-spacing: -0.02em; }
+
+  /* Wayfinder: a tinted strip under the header. */
+  [data-preset="clear"] .wayfinder { background: var(--tint); border-bottom-color: var(--keyline); }
+  [data-preset="clear"] .you-are-here::before { box-shadow: 0 0 0 2px var(--text), 0 0 0 4px var(--tint), 0 0 0 6px var(--text); }
+
+  /* Hero: a tinted sign. Over a cover photo it is a field laid on the image. */
+  [data-preset="clear"] .hero-panel {
+    background: var(--tint);
+    color: var(--text);
+    border: 1px solid var(--keyline);
+    border-radius: var(--radius-m);
+    --focus-ring: var(--focus);
+  }
+  [data-preset="clear"] .hero-panel :is(h1, h2, h3, p, li),
+  [data-preset="clear"] .hero-panel a:not(.sign) { color: var(--text); }
+  [data-preset="clear"] .hero-panel .sign:not(.sign--secondary, .sign--outline) {
+    --sign-bg: var(--primary);
+    --sign-fg: var(--on-primary);
+    --sign-edge: var(--edge-primary);
+  }
+  [data-preset="clear"] .hero-panel .sign--outline { --sign-fg: var(--text); --sign-edge: var(--text); }
+  [data-preset="clear"] .hero-panel .sign--outline .sign-arrow { background: var(--text); color: var(--bg); }
+  [data-preset="clear"] .hero-panel .sign--secondary { --sign-edge: var(--edge-secondary); }
+
+  /* Section openers: a single keyline, no heavy bar. */
+  [data-preset="clear"] .section-head { border-top: 1px solid var(--border); padding-top: var(--space-l); }
+  [data-preset="clear"] :is(.notices, .post-list) { border-top: 1px solid var(--border); }
+  [data-preset="clear"] .section-head + :is(.notices, .post-list) { border-top-color: var(--hair); }
+
+  /* Door plates: keyline frames with tinted heads. */
+  [data-preset="clear"] .plate { border: 1px solid var(--keyline); }
+  [data-preset="clear"] .plate-head { background: var(--tint); color: var(--text); border-bottom: 1px solid var(--keyline); }
+  [data-preset="clear"] .plate-head :is(h2, h3) { color: var(--text); }
+  [data-preset="clear"] .plate-head .icon { color: var(--link); }
+  [data-preset="clear"] .bring { border-top: 1px solid var(--hair); }
+
+  /* Directory: a stack of tinted fields. Hover and focus draw the keyline
+     in the accent and fill the arrow tile. */
+  [data-preset="clear"] .directory { border-top: 0; gap: var(--space-xs); }
+  [data-preset="clear"] .route {
+    background: var(--tint);
+    border: 1px solid var(--keyline);
+    border-radius: var(--radius-m);
+    padding: var(--space-l);
+  }
+  [data-preset="clear"] .route-desc { color: var(--text); }
+  [data-preset="clear"] .route-arrow { width: 48px; height: 48px; border-width: 1px; border-color: var(--keyline); background: var(--bg); }
+  [data-preset="clear"] .route:hover, [data-preset="clear"] .route:focus-visible {
+    background: var(--tint);
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+    padding-left: var(--space-l);
+  }
+  [data-preset="clear"] .route:is(:hover, :focus-visible) .route-arrow { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  @media (min-width: 1100px) {
+    [data-preset="clear"] .route { grid-template-columns: minmax(220px, 4fr) 7fr auto; column-gap: var(--space-xl); }
+    [data-preset="clear"] .route-desc { grid-column: 2; grid-row: 1; }
+    [data-preset="clear"] .route-arrow { grid-column: 3; grid-row: 1; }
+  }
+
+  /* Bulletin date tabs: keyline frame, the month on a tinted strip. */
+  [data-preset="clear"] .notice-date { overflow: hidden; border-width: 1px; border-color: var(--keyline); }
+  [data-preset="clear"] .notice-month { background: var(--tint); color: var(--text); border-bottom: 1px solid var(--keyline); padding-top: var(--space-xs); margin-top: calc(-1 * var(--space-xs)); }
+
+  /* Signup: a tinted field with keylines. */
+  [data-preset="clear"] .signup-band { border-block-color: var(--keyline); }
+
+  /* Framed editor cards and the footer: keylines, not ink frames. */
+  [data-preset="clear"] :is(.kg-toggle-card, .kg-file-card-container, .kg-product-card-container, .kg-cta-card, .kg-bookmark-container) { border: 1px solid var(--keyline); }
+  [data-preset="clear"] .kg-toggle-card { background: var(--bg); }
+  [data-preset="clear"] .site-footer { border-top: 1px solid var(--keyline); }
+
+  /* ================================================== WARM
+     Parks signage: stone ground, whole fields of routed forest green,
+     ochre trail blazes, two-up routed sign tiles. */
+  :root[data-preset="warm"] {
+    --h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+    --h1-hero: clamp(2.375rem, 1.5rem + 3.6vw, 4rem);
+  }
+  /* Routed line: an inner line cut into accent panels. */
+  [data-preset="warm"] :is(.kg-callout-card-accent, .kg-header-card.kg-style-accent .kg-header-card-content, .hero--static .hero-panel) {
+    box-shadow: inset 0 0 0 7px var(--primary), inset 0 0 0 9px var(--on-primary);
+  }
+  [data-preset="warm"] .kg-header-card.kg-style-accent .kg-header-card-content { padding: var(--space-2xl) clamp(var(--space-l), 5vw, var(--space-3xl)); border-radius: var(--radius-l); }
+
+  /* Hero: a full-width green field. The photo hangs in it with a routed frame. */
+  [data-preset="warm"] .hero:not(.hero--static) {
+    background: var(--primary);
+    border-bottom: 1px solid var(--edge-primary);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+  [data-preset="warm"] .hero:not(.hero--static) .hero-panel {
+    position: static;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin: var(--space-xl) auto 0;
+  }
+  [data-preset="warm"] .hero--plain:not(.hero--static) .hero-panel { margin-top: 0; padding-block: var(--space-xl); }
+  [data-preset="warm"] .hero--cover .hero-media { width: min(100% - 2 * var(--gutter), var(--container)); margin: 0 auto; }
+  [data-preset="warm"] .hero--cover .hero-media img {
+    border-radius: var(--radius-l);
+    box-shadow: 0 0 0 6px var(--primary), 0 0 0 8px var(--on-primary);
+  }
+  @media (min-width: 1100px) {
+    [data-preset="warm"] .hero--cover {
+      display: grid;
+      grid-template-columns: 1fr min(100% - 2 * var(--gutter), var(--container)) 1fr;
+      padding-block: var(--space-3xl);
+      margin-bottom: 0;
+    }
+    [data-preset="warm"] .hero--cover .hero-media { grid-column: 2; grid-row: 1; width: 56%; margin: 0 0 0 auto; }
+    [data-preset="warm"] .hero--cover .hero-media img { aspect-ratio: 4 / 3; }
+    [data-preset="warm"] .hero--cover .hero-actions { display: grid; grid-template-columns: max-content; }
+    [data-preset="warm"] .hero--cover:not(.hero--static) .hero-panel {
+      grid-column: 2; grid-row: 1;
+      align-self: center;
+      width: 38%;
+      margin: 0;
+    }
+  }
+
+  /* Section openers: a double rule and an ochre trail blaze. */
+  [data-preset="warm"] .section-head { border-top: 0; padding-top: 0; }
+  [data-preset="warm"] .section-head::before {
+    content: "";
+    flex-basis: 100%;
+    height: 7px;
+    border-block: 2px solid var(--text);
+    margin-bottom: var(--space-m);
+  }
+  [data-preset="warm"] .section-head h2 { display: flex; align-items: center; gap: var(--space-s); }
+  [data-preset="warm"] .section-head h2::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 1.1em;
+    background: var(--secondary);
+    border: 1px solid var(--edge-secondary);
+    border-radius: 3px;
+  }
+
+  [data-preset="warm"] .plate { box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5px var(--hair); border-width: 2px; }
+  [data-preset="warm"] .plate-head { background: var(--primary); color: var(--on-primary); border-bottom: 1px solid var(--edge-primary); }
+  [data-preset="warm"] .plate-head :is(h2, h3) { color: var(--on-primary); }
+  [data-preset="warm"] .post-list, [data-preset="warm"] .notices { border-top: 2px solid var(--text); }
+  [data-preset="warm"] .notice-date { overflow: hidden; }
+  [data-preset="warm"] .notice-month { background: var(--primary); color: var(--on-primary); border-bottom: 0; padding-top: var(--space-xs); margin-top: calc(-1 * var(--space-xs)); }
+
+  /* Directory: routed green sign tiles, two-up. Hover paints the ochre blaze. */
+  [data-preset="warm"] .directory { border-top: 0; gap: var(--space-m); }
+  @media (min-width: 700px) { [data-preset="warm"] .directory { grid-template-columns: 1fr 1fr; } }
+  [data-preset="warm"] .route {
+    height: 100%;
+    align-items: start;
+    align-content: start;
+    padding: var(--space-xl) var(--space-l) var(--space-l);
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--edge-primary);
+    border-radius: var(--radius-m);
+    box-shadow: inset 0 0 0 7px var(--primary), inset 0 0 0 9px var(--on-primary);
+    --focus-ring: var(--focus);
+  }
+  [data-preset="warm"] .route-desc { color: var(--on-primary); }
+  [data-preset="warm"] .route-arrow { width: 48px; height: 48px; background: var(--on-primary); color: var(--primary); border-color: var(--on-primary); }
+  [data-preset="warm"] .route:hover, [data-preset="warm"] .route:focus-visible {
+    padding-left: var(--space-l);
+    background: var(--secondary);
+    color: var(--on-secondary);
+    box-shadow: inset 0 0 0 7px var(--secondary), inset 0 0 0 9px var(--on-secondary);
+  }
+  [data-preset="warm"] .route:is(:hover, :focus-visible) .route-desc { color: var(--on-secondary); }
+  [data-preset="warm"] .route:is(:hover, :focus-visible) .route-arrow { background: var(--on-secondary); color: var(--secondary); border-color: var(--on-secondary); }
+  [data-preset="warm"] .route:focus-visible { outline-offset: 3px; }
+
+  [data-preset="warm"] .signup-band { background: var(--tint-2); }
+
+  /* ================================================== BOLD */
+  :root[data-preset="bold"] {
+    --h1: clamp(2.375rem, 1.5rem + 3.6vw, 4.25rem);
+    --h1-hero: clamp(2.625rem, 1.4rem + 5.2vw, 5.25rem);
+    --h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.625rem);
+    --h3: 1.375rem;
+  }
+  [data-preset="bold"] h1 { letter-spacing: -0.025em; line-height: 1.02; }
+  [data-preset="bold"] h2 { letter-spacing: -0.02em; }
+  [data-preset="bold"] .site-header { border-bottom: var(--rule-strong) solid var(--text); }
+  [data-preset="bold"] .site-nav a { font-weight: 800; }
+  [data-preset="bold"] .sign { font-weight: 800; }
+  [data-preset="bold"] .sign .sign-arrow { border-radius: 0; }
+
+  /* Hero with cover: edge-to-edge photo, sign panel spanning the container. */
+  [data-preset="bold"] .hero--cover .hero-media { width: 100%; margin-top: 0; }
+  [data-preset="bold"] .hero--cover .hero-media img { border-radius: 0; aspect-ratio: 4 / 3; }
+  @media (min-width: 700px) { [data-preset="bold"] .hero--cover .hero-media img { aspect-ratio: auto; height: min(62vh, 620px); } }
+  [data-preset="bold"] .hero-panel { border: 0; outline: 1px solid var(--edge-primary); outline-offset: -1px; }
+  @media (min-width: 1100px) {
+    [data-preset="bold"] .hero--cover .hero-panel {
+      left: calc((100% - min(100% - 2 * var(--gutter), var(--container))) / 2);
+      width: min(100% - 2 * var(--gutter), 860px);
+      bottom: calc(-1 * var(--space-4xl));
+      padding: var(--space-2xl) var(--space-3xl) var(--space-3xl);
+    }
+    [data-preset="bold"] .hero--cover { margin-bottom: calc(var(--space-4xl) + var(--space-l)); }
+  }
+  [data-preset="bold"] .hero-panel h1 { max-width: 14ch; }
+  [data-preset="bold"] .hero--plain .hero-panel { width: 100%; margin-top: 0; padding-inline: max(var(--gutter), (100% - var(--container)) / 2); }
+  [data-preset="bold"] .error-sign { margin-top: 0; }
+
+  [data-preset="bold"] .plate { border-width: 3px; }
+  [data-preset="bold"] .plate-head { padding-block: var(--space-m); }
+  [data-preset="bold"] .plate-head :is(h2, h3) { font-size: 1.375rem; font-weight: 800; }
+
+  /* Directory: giant signed rows with thick bars and accent arrow tiles. */
+  [data-preset="bold"] .directory { border-top: var(--rule-strong) solid var(--text); }
+  [data-preset="bold"] .route { border-bottom: 3px solid var(--text); padding-block: var(--space-xl); }
+  [data-preset="bold"] .route-name { font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem); font-weight: 850; letter-spacing: -0.025em; line-height: 1.02; }
+  [data-preset="bold"] .route-desc { font-size: 1.0625rem; }
+  [data-preset="bold"] .route-arrow {
+    width: 64px; height: 64px;
+    font-size: 1.75rem;
+    background: var(--primary); color: var(--on-primary);
+    border: 1px solid var(--edge-primary);
+  }
+  [data-preset="bold"] .route:hover .route-arrow, [data-preset="bold"] .route:focus-visible .route-arrow { background: var(--text); color: var(--bg); border-color: var(--text); }
+  @media (max-width: 699px) { [data-preset="bold"] .route-arrow { width: 52px; height: 52px; } }
+
+  [data-preset="bold"] .post-card-title { font-weight: 800; letter-spacing: -0.01em; }
+  [data-preset="bold"] .notice-date { border-width: 3px; }
+  [data-preset="bold"] .notice-month { background: var(--text); color: var(--bg); margin-top: calc(-1 * var(--space-xs)); padding-top: var(--space-xs); }
+  [data-preset="bold"] .post-list { border-top-width: var(--rule-strong); }
+  [data-preset="bold"] .post-row { border-bottom-width: 2px; }
+  [data-preset="bold"] .signup-band { background: var(--secondary); color: var(--on-secondary); border-block: 1px solid var(--edge-secondary); --focus-ring: var(--on-secondary); }
+  [data-preset="bold"] .signup-band :is(h2, p, label, .field-hint) { color: var(--on-secondary); }
+  [data-preset="bold"] .signup-band .sign { --sign-bg: var(--on-secondary); --sign-fg: var(--secondary); --sign-edge: var(--on-secondary); }
+  [data-preset="bold"] .signup-band .input { border-color: var(--on-secondary); }
+  [data-preset="bold"] .site-footer { border-top-width: var(--rule-strong); background: var(--bg); }
+  [data-preset="bold"] .wayfinder { background: var(--bg); border-bottom: 2px solid var(--text); }
+}

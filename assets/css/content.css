@@ -1,0 +1,344 @@
+/*
+  Editor content (.gh-content) and every Ghost editor card.
+  Ghost's own card CSS is turned off (card_assets: false), so the theme owns
+  all of it. Card markup follows Ghost's renderer; verify class names against
+  the Ghost version in use when porting to Handlebars.
+*/
+
+@layer content {
+
+  /* ---------- Content grid: main, wide and full widths ---------- */
+  .gh-content {
+    --main: min(var(--reading), 100% - 2 * var(--gutter));
+    --wide-extra: max(0px, (min(var(--wide), 100% - 2 * var(--gutter)) - var(--main)) / 2);
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--gutter), 1fr)
+      [wide-start] minmax(0, var(--wide-extra))
+      [main-start] var(--main) [main-end]
+      minmax(0, var(--wide-extra)) [wide-end]
+      minmax(var(--gutter), 1fr) [full-end];
+    font-size: var(--body-size);
+  }
+  .gh-content.is-narrow { --main: min(var(--narrow), 100% - 2 * var(--gutter)); }
+  .gh-content > * { grid-column: main; }
+  .gh-content > .kg-width-wide { grid-column: wide; }
+  .gh-content > .kg-width-full { grid-column: full; }
+
+  /* Vertical rhythm: more space above headings than below. */
+  .gh-content > * + * { margin-top: 1.25em; }
+  .gh-content > :is(h2, h3, h4) { margin-top: 2em; }
+  .gh-content > :is(h2, h3, h4) + * { margin-top: 0.6em; }
+  .gh-content > .kg-card + *, .gh-content > * + .kg-card { margin-top: 2em; }
+  .gh-content > .kg-width-full + *, .gh-content > * + .kg-width-full { margin-top: 3em; }
+  .gh-content > :first-child { margin-top: 0; }
+
+  .gh-content h2 { font-size: var(--h2); }
+  .gh-content h3 { font-size: var(--h3); }
+  .gh-content h4 { font-size: var(--h4); }
+  .gh-content h2[id], .gh-content h3[id] { scroll-margin-top: var(--space-l); }
+
+  .gh-content :is(ul, ol):not(.kg-card *) { padding-left: 1.4em; }
+  .gh-content li + li { margin-top: 0.4em; }
+  .gh-content li::marker { color: var(--muted); }
+  .gh-content strong { font-weight: 700; }
+
+  .gh-content hr {
+    border: 0;
+    height: var(--rule-strong);
+    background: var(--hair);
+    margin-block: 2.5em;
+  }
+
+  .gh-content blockquote:not([class]) {
+    padding-left: var(--space-l);
+    border-left: var(--rule-strong) solid var(--text);
+    font-size: 1.1em;
+  }
+  .gh-content blockquote.kg-blockquote-alt {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    line-height: 1.35;
+    font-weight: var(--heading-weight);
+    text-align: center;
+    padding-block: var(--space-m);
+    text-wrap: balance;
+  }
+
+  .gh-content code:not(pre code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    background: var(--alt);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-s);
+  }
+  .gh-content pre {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    padding: var(--space-l);
+    background: var(--alt);
+    color: var(--text);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-m);
+    overflow-x: auto;
+    tab-size: 2;
+  }
+  .gh-content pre:focus-visible { outline-offset: 2px; }
+
+  /* Tables: scroll inside a labelled region so the page never scrolls sideways. */
+  .table-scroll { overflow-x: auto; }
+  .gh-content table { width: 100%; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .gh-content caption { text-align: left; font-weight: 700; padding-bottom: var(--space-s); }
+  .gh-content th, .gh-content td { text-align: left; padding: var(--space-s) var(--space-m) var(--space-s) 0; border-bottom: var(--rule) solid var(--hair); vertical-align: top; }
+  .gh-content thead th { border-bottom: var(--rule-strong) solid var(--text); }
+
+  /* ---------- Image card ---------- */
+  .kg-image-card img { width: 100%; border-radius: var(--radius-m); }
+  .kg-image-card.kg-width-full img { border-radius: 0; }
+  .kg-width-full figcaption { padding-inline: var(--gutter); max-width: calc(var(--reading) + 2 * var(--gutter)); margin-inline: auto; }
+
+  /* ---------- Gallery ---------- */
+  .kg-gallery-container { display: grid; gap: var(--space-s); }
+  .kg-gallery-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-s); }
+  .kg-gallery-image { min-width: 0; }
+  .kg-gallery-image { aspect-ratio: 1; }
+  .kg-gallery-row:has(> :nth-child(2):last-child) .kg-gallery-image { aspect-ratio: 3 / 2; }
+  .kg-gallery-image img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-s); background: var(--alt); }
+  @media (max-width: 699px) { .kg-gallery-row { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* ---------- Callout ----------
+     Ghost's own pale, see-through tints. All pass with text, muted and links
+     in every preset and mode. Accent callout: text is black or white. */
+  .kg-callout-card {
+    display: flex;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    border-radius: var(--radius-m);
+    border: 1px solid transparent;
+  }
+  .kg-callout-emoji { font-size: 1.25em; line-height: 1.4; flex: none; }
+  .kg-callout-text > * + * { margin-top: 0.6em; }
+  .kg-callout-card-grey { background: rgba(124, 139, 154, 0.13); }
+  .kg-callout-card-white { background: transparent; border-color: var(--border); }
+  .kg-callout-card-blue { background: rgba(33, 172, 232, 0.12); }
+  .kg-callout-card-green { background: rgba(52, 183, 67, 0.12); }
+  .kg-callout-card-yellow { background: rgba(240, 165, 15, 0.13); }
+  .kg-callout-card-red { background: rgba(209, 46, 46, 0.11); }
+  .kg-callout-card-pink { background: rgba(225, 71, 174, 0.11); }
+  .kg-callout-card-purple { background: rgba(135, 85, 236, 0.12); }
+  .kg-callout-card-accent { background: var(--primary); color: var(--on-primary); border-color: var(--edge-primary); --focus-ring: var(--on-primary); }
+  .kg-callout-card-accent a { color: var(--on-primary); }
+
+  /* ---------- Toggle ---------- */
+  .kg-toggle-card {
+    border: var(--rule-strong) solid var(--text);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+  }
+  .kg-toggle-card + .kg-toggle-card { margin-top: var(--space-s) !important; }
+  .kg-toggle-heading { display: flex; }
+  .kg-toggle-heading-text { flex: 1; font-size: var(--h4); margin: 0; }
+  /* Without JS, Ghost's icon button does nothing, so it stays out of the way. */
+  .kg-toggle-heading-text { padding: var(--space-m) var(--space-l) 0; }
+  .kg-toggle-heading .kg-toggle-card-icon { display: none; }
+  :root.js .kg-toggle-heading-text { padding: 0; }
+  .kg-toggle-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    width: 100%;
+    min-height: 60px;
+    padding: var(--space-s) var(--space-l);
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: var(--heading-weight);
+    font-size: var(--h4);
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .kg-toggle-trigger:hover { background: var(--alt); }
+  .kg-toggle-trigger:focus-visible { outline-offset: -6px; }
+  .kg-toggle-trigger .icon { font-size: 1.25rem; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .kg-toggle-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); }
+  .kg-toggle-content { padding: var(--space-xs) var(--space-l) var(--space-l); }
+  .kg-toggle-content > * + * { margin-top: 0.8em; }
+  :root.js .kg-toggle-card[data-kg-toggle-state="close"] .kg-toggle-content { display: none; }
+
+  /* ---------- Button card ---------- */
+  .kg-button-card { display: flex; }
+  .kg-button-card.kg-align-center { justify-content: center; }
+  .kg-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--button-h);
+    padding: var(--space-xs) 22px;
+    border-radius: var(--radius-m);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--text);
+    color: var(--bg);
+  }
+  .kg-btn-accent { background: var(--primary); color: var(--on-primary); border: 1px solid var(--edge-primary); }
+  .kg-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  /* ---------- Bookmark ---------- */
+  .kg-bookmark-container {
+    display: grid;
+    border: var(--rule) solid var(--border);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+  }
+  @media (min-width: 700px) { .kg-bookmark-container { grid-template-columns: 1fr 200px; } }
+  .kg-bookmark-container:hover { background: var(--alt); }
+  .kg-bookmark-container:hover .kg-bookmark-title { text-decoration: underline; }
+  .kg-bookmark-content { padding: var(--space-l); display: grid; gap: var(--space-xs); align-content: start; }
+  .kg-bookmark-title { font-weight: 700; font-size: 1.0625rem; color: var(--link); }
+  .kg-bookmark-description { color: var(--muted); font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .kg-bookmark-metadata { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--small); color: var(--muted); }
+  .kg-bookmark-icon { width: 20px; height: 20px; }
+  .kg-bookmark-publisher::before { content: "·"; margin-right: var(--space-xs); }
+  .kg-bookmark-thumbnail img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+
+  /* ---------- File card ---------- */
+  .kg-file-card-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    padding: var(--space-l);
+    border: var(--rule-strong) solid var(--text);
+    border-radius: var(--radius-m);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .kg-file-card-container:hover { background: var(--alt); }
+  .kg-file-card-container:hover .kg-file-card-title { text-decoration: underline; }
+  .kg-file-card-title { font-weight: 700; font-size: 1.125rem; }
+  .kg-file-card-caption { color: var(--muted); font-size: 1rem; }
+  .kg-file-card-metadata { display: flex; gap: var(--space-s); font-size: var(--small); color: var(--muted); margin-top: var(--space-2xs); }
+  .kg-file-card-icon {
+    display: grid; place-items: center; flex: none;
+    width: 52px; height: 52px;
+    background: var(--primary); color: var(--on-primary);
+    border: 1px solid var(--edge-primary);
+    border-radius: var(--radius-m);
+    font-size: 1.5rem;
+  }
+
+  /* ---------- Product card ---------- */
+  .kg-product-card-container {
+    display: grid;
+    gap: var(--space-m);
+    max-width: 480px;
+    padding: var(--space-l);
+    border: var(--rule-strong) solid var(--text);
+    border-radius: var(--radius-l);
+  }
+  .kg-product-card-image { width: 100%; border-radius: var(--radius-m); aspect-ratio: 3 / 2; object-fit: cover; }
+  .kg-product-card-title { font-size: var(--h3); }
+  .kg-product-card-rating { display: flex; gap: 2px; font-size: 1.125rem; }
+  .kg-product-card-description { color: var(--muted); }
+  .kg-product-card-button { justify-self: stretch; }
+
+  /* ---------- Header card (v2) ----------
+     Ghost picks the text color from the background the editor chose; the
+     theme keeps that behavior and only sets layout and type. */
+  .kg-header-card {
+    position: relative;
+    padding: var(--space-4xl) var(--gutter);
+    overflow: hidden;
+  }
+  .kg-header-card-content { position: relative; max-width: var(--container); margin-inline: auto; }
+  .kg-header-card-text { display: grid; gap: var(--space-m); max-width: 760px; justify-items: start; }
+  .kg-header-card-text.kg-align-center { margin-inline: auto; text-align: center; justify-items: center; }
+  .gh-content .kg-header-card-heading { margin: 0; font-size: var(--h1-hero); font-weight: var(--display-weight); line-height: 1.05; }
+  .kg-header-card-subheading { font-size: var(--lede); line-height: 1.45; max-width: 46ch; }
+  .kg-header-card-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--button-h); padding: var(--space-xs) 24px;
+    border-radius: var(--radius-m);
+    font-family: var(--font-heading); font-weight: 700;
+    text-decoration: none;
+    margin-top: var(--space-s);
+  }
+  .kg-header-card-button:hover { text-decoration: underline; }
+  .kg-header-card.kg-style-accent { background: var(--primary); color: var(--on-primary); border-block: 1px solid var(--edge-primary); --focus-ring: var(--on-primary); }
+  .kg-header-card.kg-style-accent :is(h2, p) { color: var(--on-primary); }
+  .kg-header-card.kg-style-accent .kg-header-card-button { background: var(--on-primary); color: var(--primary); }
+  .kg-header-card:not(.kg-style-accent) :is(.kg-header-card-heading, .kg-header-card-subheading) { color: inherit; }
+
+  /* ---------- Call to action card ---------- */
+  .kg-cta-card {
+    border-radius: var(--radius-l);
+    border: var(--rule-strong) solid var(--text);
+    overflow: hidden;
+  }
+  .kg-cta-card.kg-cta-bg-grey { background: var(--alt); border-color: var(--hair); }
+  .kg-cta-content { display: grid; gap: var(--space-l); padding: var(--space-xl); }
+  @media (min-width: 700px) { .kg-cta-minimal .kg-cta-content { grid-template-columns: 160px 1fr; align-items: start; } }
+  .kg-cta-image-container img { width: 100%; border-radius: var(--radius-m); aspect-ratio: 1; object-fit: cover; }
+  .kg-cta-content-inner { display: grid; gap: var(--space-m); justify-items: start; }
+  .kg-cta-text > * + * { margin-top: 0.6em; }
+  .kg-cta-sponsor-label { padding: var(--space-s) var(--space-xl); border-bottom: var(--rule) solid var(--hair); font-size: var(--small); font-weight: 700; color: var(--muted); }
+
+  /* ---------- Signup card ---------- */
+  .kg-signup-card { padding: var(--space-3xl) var(--gutter); background: var(--tint); border-block: var(--rule) solid var(--hair); }
+  .kg-signup-card-content { max-width: 640px; margin-inline: auto; display: grid; gap: var(--space-m); }
+  .kg-signup-card-heading { font-size: var(--h2); }
+  .kg-signup-card-subheading { color: var(--text); }
+  .kg-signup-card-form { display: grid; gap: var(--space-s); margin-top: var(--space-s); }
+  .kg-signup-card-disclaimer { font-size: var(--small); color: var(--muted); }
+
+  /* ---------- Embed / video / audio (placeholders in the demo) ---------- */
+  .kg-embed-card, .kg-video-card, .kg-audio-card { display: grid; }
+  .media-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    padding: var(--space-l);
+    background: var(--alt);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-m);
+    text-align: center;
+    color: var(--muted);
+  }
+  .kg-audio-card .media-placeholder { aspect-ratio: auto; min-height: 96px; }
+
+  /* ---------- Footnotes ---------- */
+  .footnotes { font-size: 1rem; color: var(--muted); border-top: var(--rule) solid var(--hair); padding-top: var(--space-l); }
+  .footnotes ol { padding-left: 1.4em; }
+  sup a { padding-inline: 2px; }
+}
+
+/* Ghost's button-style cards speak the sign vocabulary: a drawn arrow tile,
+   cut out of a square in the button's text color. */
+@layer content {
+  :is(.kg-btn, .kg-header-card-button, .kg-cta-button) {
+    gap: var(--space-m);
+    padding-right: var(--space-xs);
+  }
+  :is(.kg-btn, .kg-header-card-button, .kg-cta-button)::after {
+    content: "";
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: var(--radius-s);
+    background: currentColor;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E");
+    mask: var(--arrow) center / 18px no-repeat, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :is(.kg-btn, .kg-header-card-button, .kg-cta-button):hover::after { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.kg-btn, .kg-header-card-button, .kg-cta-button):hover::after { transform: none; }
+  }
+  .kg-product-card-button { justify-content: space-between; }
+}

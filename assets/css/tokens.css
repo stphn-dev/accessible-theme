@@ -1,0 +1,167 @@
+/*
+  Preset tokens. Each preset owns its surfaces, text, links and focus color,
+  in light and dark (light-dark() pairs). These are fixed and tested by
+  tools/check-contrast.mjs. Accents are user settings; the values here are
+  only each preset's defaults.
+
+  Keep one declaration per line in the form `--name: light-dark(#light, #dark);`
+  or `--name: #hex;`. The contrast script parses this file.
+*/
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gutter: 20px;
+  --container: 1120px;
+  --reading: 680px;
+  --narrow: 600px;
+  --wide: 960px;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  --tap: 44px;
+  --button-h: 48px;
+}
+
+@media (min-width: 700px) {
+  :root { --gutter: 32px; }
+}
+@media (min-width: 1100px) {
+  :root { --gutter: 40px; }
+}
+
+/* ---------- Clear: tinted fields. Cool white, soft accent washes, keylines. ---------- */
+:root[data-preset="clear"] {
+  --bg: light-dark(#FFFFFF, #0E1114);
+  --alt: light-dark(#F1F3F5, #171B20);
+  --text: light-dark(#121518, #ECEFF2);
+  --muted: light-dark(#49525B, #A9B2BB);
+  --border: light-dark(#727C86, #737E89);
+  --hair: light-dark(#DADFE4, #2A3037);
+  --link: light-dark(#0A4FA3, #8DB9F6);
+  --focus: light-dark(#121518, #ECEFF2);
+  --primary-default: #0057B8;
+  --secondary-default: #FFB81C;
+
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 6px;
+  --rule: 1px;
+  --rule-strong: 2px;
+  --heading-weight: 650;
+  --display-weight: 700;
+  --body-size: 18px;
+  --body-leading: 1.6;
+  --tint-light: 9%;
+  --tint-dark: 20%;
+}
+
+/* ---------- Warm: parks signage. Stone ground, routed forest-green signs, ochre blazes. ---------- */
+:root[data-preset="warm"] {
+  --bg: light-dark(#F3F2ED, #171714);
+  --alt: light-dark(#E7E5DD, #21211D);
+  --text: light-dark(#1E1D1A, #EFEDE6);
+  --muted: light-dark(#504D46, #B9B6AB);
+  --border: light-dark(#78756C, #7D7A70);
+  --hair: light-dark(#D3D0C5, #34332D);
+  --link: light-dark(#8A3A12, #F2A57F);
+  --focus: light-dark(#211C17, #F1EBE2);
+  --primary-default: #2D5A3A;
+  --secondary-default: #D4922F;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 18px;
+  --rule: 1px;
+  --rule-strong: 3px;
+  --heading-weight: 700;
+  --display-weight: 700;
+  --body-size: 19px;
+  --body-leading: 1.65;
+  --tint-light: 10%;
+  --tint-dark: 20%;
+}
+
+/* ---------- Bold: highway signage. Black, white, signal yellow, no corners. ---------- */
+:root[data-preset="bold"] {
+  --bg: light-dark(#FFFFFF, #0B0B0C);
+  --alt: light-dark(#F0F0EC, #18181B);
+  --text: light-dark(#0A0A0A, #F7F7F4);
+  --muted: light-dark(#3E3E3E, #BBBBB5);
+  --border: light-dark(#5F5F5F, #7A7A7E);
+  --hair: light-dark(#D3D3CE, #303035);
+  --link: light-dark(#1B3BC4, #A3B6FF);
+  --focus: light-dark(#0A0A0A, #F7F7F4);
+  --primary-default: #FFD100;
+  --secondary-default: #1B3BC4;
+
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --rule: 2px;
+  --rule-strong: 6px;
+  --heading-weight: 800;
+  --display-weight: 850;
+  --body-size: 19px;
+  --body-leading: 1.6;
+  --tint-light: 14%;
+  --tint-dark: 18%;
+}
+
+/* ---------- Color mode ---------- */
+:root[data-color-mode="auto"] { color-scheme: light dark; }
+:root[data-color-mode="light"] { color-scheme: light; }
+:root[data-color-mode="dark"] { color-scheme: dark; }
+
+/* ---------- Typeface ----------
+   Each preset sets its own stack. Ghost's font picker (--gh-font-*) is the
+   only user font control; it changes the family, never the scale. */
+:root { --theme-font: var(--font-sans); }
+:root[data-preset="warm"] { --theme-font: var(--font-serif); }
+:root {
+  --font-body: var(--gh-font-body, var(--theme-font));
+  --font-heading: var(--gh-font-heading, var(--theme-font));
+}
+
+/* ---------- Accents (fills only) ----------
+   --primary comes from Ghost's accent color, --secondary from a theme setting.
+   --on-primary / --on-secondary are black or white, set server-side with
+   {{contrast_text_color}}; contrast-color() refines it where supported. */
+:root {
+  --primary: var(--accent-primary, var(--primary-default));
+  --secondary: var(--accent-secondary, var(--secondary-default));
+  --on-primary: var(--accent-primary-text, #000);
+  --on-secondary: var(--accent-secondary-text, #000);
+  --tint: light-dark(
+    color-mix(in srgb, var(--primary) var(--tint-light), var(--bg)),
+    color-mix(in srgb, var(--primary) var(--tint-dark), var(--bg))
+  );
+  --tint-2: light-dark(
+    color-mix(in srgb, var(--secondary) var(--tint-light), var(--bg)),
+    color-mix(in srgb, var(--secondary) var(--tint-dark), var(--bg))
+  );
+  /* Dark mode: accent fills get a 1px edge in their own text color,
+     so a dark accent (navy on a near-black page) still reads as a shape. */
+  --edge-primary: light-dark(transparent, var(--on-primary));
+  --edge-secondary: light-dark(transparent, var(--on-secondary));
+}
+:root[data-preset="clear"] { --accent-primary-text: #FFF; }
+:root[data-preset="warm"] { --accent-primary-text: #FFF; }
+:root[data-preset="bold"] { --accent-secondary-text: #FFF; }
+
+@supports (color: contrast-color(red)) {
+  :root {
+    --on-primary: contrast-color(var(--primary));
+    --on-secondary: contrast-color(var(--secondary));
+  }
+}
