@@ -14,7 +14,7 @@ Read these before changing anything:
 | Command | What it does |
 |---|---|
 | `npm install` | Installs the dev-only test tools: gscan, Playwright and axe. Then `npx playwright install chromium` once |
-| `npm run ghost:up` | Starts local Ghost 6 in Docker at http://localhost:2369 with this folder mounted as the theme `accessible-theme` |
+| `npm run ghost:up` | Starts local Ghost 6 in Docker at http://localhost:2368 with this folder mounted as the theme `accessible-theme` |
 | `npm run ghost:seed` | Sets up local Ghost with the demo content in `demo/` and activates the theme. On a fresh Ghost it creates a local login and saves it to `.env`. Safe to run again |
 | `npm run ghost:restart` | Restarts Ghost. Needed after adding a template file or changing `package.json` |
 | `npm run ghost:logs` | Ghost's logs. Check here first when something doesn't render |

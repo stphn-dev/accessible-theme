@@ -1,6 +1,5 @@
 # Local Ghost for theme development. Not used in production.
-# Start:  npm run ghost:up   then open http://localhost:2369/ghost
-# Runs on 2369 so it doesn't collide with the ghost-theme instance on 2368.
+# Start:  npm run ghost:up   then open http://localhost:2368/ghost
 name: accessible-theme
 services:
   ghost:
@@ -16,10 +15,10 @@ services:
       - --
     command: ["node", "current/index.js"]
     ports:
-      - "2369:2368"
+      - "2368:2368"
     environment:
       NODE_ENV: development
-      url: http://localhost:2369
+      url: http://localhost:2368
       database__connection__filename: /var/lib/ghost/content/data/ghost.db
       # Local Ghost can't send mail, so skip the emailed login code for staff.
       security__staffDeviceVerification: "false"

@@ -1,7 +1,7 @@
 // Reads and changes the theme's custom settings through Ghost's Admin API,
 // signed in as a staff user. The tests use it to walk the settings matrix.
 
-const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2369';
+const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2368';
 const API = `${GHOST_URL}/ghost/api/admin`;
 
 // Ghost allows 100 sign-ins an hour, and Playwright starts a new worker after

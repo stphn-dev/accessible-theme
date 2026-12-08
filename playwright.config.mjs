@@ -18,7 +18,7 @@ export default defineConfig({
     : 'list',
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: process.env.GHOST_URL || 'http://localhost:2369',
+    baseURL: process.env.GHOST_URL || 'http://localhost:2368',
     screenshot: 'only-on-failure',
   },
 });

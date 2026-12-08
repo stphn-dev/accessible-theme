@@ -16,7 +16,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
-const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2369';
+const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2368';
 const API = `${GHOST_URL}/ghost/api/admin`;
 const CONTAINER = process.env.GHOST_CONTAINER || 'accessible-theme-ghost-1';
 const EXPORT = 'demo/northgate-demo.ghost.json';

@@ -14,7 +14,7 @@ import { chromium } from '@playwright/test';
 if (existsSync('.env')) process.loadEnvFile('.env');
 const { getAccent, getSettings, setSettings } = await import('../tests/helpers/ghost-admin.mjs');
 
-const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2369';
+const GHOST_URL = process.env.GHOST_URL || 'http://localhost:2368';
 const COMPS_DIR = resolve(process.env.COMPS_DIR || '../accessible-presets');
 const OUT = resolve('screenshots');
 

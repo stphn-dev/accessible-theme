@@ -29,11 +29,11 @@ git clone https://github.com/stphn-dev/accessible-theme.git
 cd accessible-theme
 npm install
 npx playwright install chromium   # once, for the accessibility checks
-npm run ghost:up                  # Ghost 6 at http://localhost:2369
+npm run ghost:up                  # Ghost 6 at http://localhost:2368
 npm run ghost:seed                # demo content, a local login, theme activated
 ```
 
-`ghost:seed` saves the local login it creates to `.env` (git ignores it). Sign in at http://localhost:2369/ghost/ with it.
+`ghost:seed` saves the local login it creates to `.env` (git ignores it). Sign in at http://localhost:2368/ghost/ with it.
 
 This folder is mounted into Ghost as the theme, so edits to CSS, JavaScript and templates show up on reload. After adding a new template file or changing `package.json`, run `npm run ghost:restart`.
 
@@ -41,7 +41,7 @@ This folder is mounted into Ghost as the theme, so edits to CSS, JavaScript and 
 
 | Command | What it does |
 |---|---|
-| `npm run ghost:up` | Starts local Ghost 6 in Docker at http://localhost:2369, with this folder as the theme |
+| `npm run ghost:up` | Starts local Ghost 6 in Docker at http://localhost:2368, with this folder as the theme |
 | `npm run ghost:seed` | Loads the demo content from `demo/` and activates the theme. Safe to run again |
 | `npm run ghost:restart` | Restarts Ghost. Needed after adding a template or changing `package.json` |
 | `npm run ghost:logs` | Ghost's logs. Look here first when something doesn't render |
