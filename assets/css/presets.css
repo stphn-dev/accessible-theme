@@ -264,3 +264,13 @@
   [data-preset="bold"] .site-footer { border-top-width: var(--rule-strong); background: var(--bg); }
   [data-preset="bold"] .wayfinder { background: var(--bg); border-bottom: 2px solid var(--text); }
 }
+
+/* ============================================================ utilities
+   Last of all the CSS, so a utility class always wins over the component
+   and preset rules above it. */
+@layer utilities {
+  .muted { color: var(--muted); }
+  .mt-l { margin-top: var(--space-l); }
+  .mt-xl { margin-top: var(--space-xl); }
+  [hidden] { display: none !important; }
+}

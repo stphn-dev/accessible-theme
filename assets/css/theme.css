@@ -795,14 +795,6 @@
   .error-sign { margin-block: var(--space-2xl) var(--space-3xl); }
 }
 
-/* ============================================================ utilities */
-@layer utilities {
-  .muted { color: var(--muted); }
-  .mt-l { margin-top: var(--space-l); }
-  .mt-xl { margin-top: var(--space-xl); }
-  [hidden] { display: none !important; }
-}
-
 /* ============================================================ archive extras */
 @layer components {
   .archive-lead { margin-bottom: var(--space-2xl); }
