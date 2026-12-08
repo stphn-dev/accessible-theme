@@ -43,6 +43,19 @@ export async function getSettings() {
   return Object.fromEntries(custom_theme_settings.map((/** @type {{key: string, value: unknown}} */ s) => [s.key, s.value]));
 }
 
+/** The site's accent color (Settings → Design → Brand). @returns {Promise<string>} */
+export async function getAccent() {
+  await signIn();
+  const { settings } = await api('GET', '/settings/');
+  return settings.find((/** @type {{key: string}} */ s) => s.key === 'accent_color').value;
+}
+
+/** @param {string} hex */
+export async function setAccent(hex) {
+  await signIn();
+  await api('PUT', '/settings/', { settings: [{ key: 'accent_color', value: hex }] });
+}
+
 /** Change some custom settings and leave the rest alone. @param {Record<string, unknown>} values */
 export async function setSettings(values) {
   await signIn();

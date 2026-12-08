@@ -16,3 +16,9 @@ export const PAGES = [
 export const PRESETS = /** @type {const} */ (['Clear', 'Warm', 'Bold']);
 export const MODES = /** @type {const} */ (['light', 'dark']);
 export const WIDTHS = [390, 1280];
+
+// The demo site's accent, used wherever a test isn't varying the accent.
+export const DEMO_ACCENT = '#0057B8';
+// The extremes of the contrast script's accent sweep: white, black, and the
+// mid-gray where neither black nor white text does well.
+export const SWEEP_ACCENTS = ['#FFFFFF', '#000000', '#767676'];
