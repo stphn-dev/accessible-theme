@@ -76,4 +76,29 @@
       {{/foreach}}
     </footer>
   </article>
+
+  {{!-- The two latest other posts. The route link goes to the primary tag's
+        page: Ghost's default routes have no all-posts page besides the
+        homepage, and the theme doesn't require a routes.yaml. --}}
+  {{#get "posts" filter="id:-{{id}}" limit="2" as |related|}}
+    {{#if related}}
+      <section class="container section" aria-labelledby="next-title">
+        <div class="section-head">
+          <h2 id="next-title">Keep reading</h2>
+          {{!-- "../": inside get, the context is the query result, not the post. --}}
+          {{#with ../primary_tag}}
+            <a class="route-link" href="{{url}}">
+              More in {{name}}
+              {{> "icons/arrow"}}
+            </a>
+          {{/with}}
+        </div>
+        <ul class="directory" role="list">
+          {{#foreach related}}
+            {{> route href=url name=title desc=excerpt}}
+          {{/foreach}}
+        </ul>
+      </section>
+    {{/if}}
+  {{/get}}
 {{/post}}

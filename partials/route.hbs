@@ -1,0 +1,17 @@
+{{!--
+  One stop in a directory (ul.directory): a big link with a name, a short
+  description and an arrow. Used for "Keep reading" under posts, and for the
+  homepage directory.
+  Parameters: href, name, desc (optional).
+--}}
+<li>
+  <a class="route" href="{{href}}">
+    <span class="route-name">{{name}}</span>
+    {{#if desc}}
+      <span class="route-desc">{{desc}}</span>
+    {{/if}}
+    <span class="route-arrow" aria-hidden="true">
+      {{> "icons/arrow"}}
+    </span>
+  </a>
+</li>

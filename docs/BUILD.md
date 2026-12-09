@@ -77,6 +77,7 @@ That's five custom settings out of Ghost's limit of 20. Each new one must pass t
 - **Heroes use the item's own featured image**, never only the Publication cover. Every hero has a designed no-image state: from 1100 px the statement sits on the left, with the lede and route signs on the right. The homepage hero uses the Publication cover and has the same no-image state.
 - **Don't stack heroes.** Gate the template's page hero on `@page.show_title_and_feature_image`, so an editor who opens a page with a header card doesn't get two heroes.
 - **The theme README must say:** Ghost renders toggle-card and product-card titles as `<h4>`, which skips a heading level; that's reported upstream and the theme can't fix it. It must also say that an uploaded logo is assumed to include the wordmark (Ghost recommends 600 × 72).
+- **No `routes.yaml` required.** The theme works with Ghost's default routes and doesn't assume a site structure. `/` renders `home.hbs`, `/page/2/` onward `index.hbs`. There's no separate all-posts URL, so route links like "All news" go to pages that always exist (a post's primary tag page).
 - **Portal is Ghost's own UI.** Link to it (`data-portal="signup"`). Its accessibility problems are documented and reported upstream, not patched.
 
 ## 7. Ghost details to get right
