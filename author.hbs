@@ -1,0 +1,52 @@
+{{!< default}}
+
+{{!--
+  An author's posts: a profile header (photo, name, bio, location and
+  links), then their posts as notices under "Posts by …", with pagination.
+  The comp's role line uses the author's Location field, the only free-text
+  line Ghost shows publicly. Without a photo the profile is text alone.
+--}}
+{{> wayfinder}}
+
+{{!-- "with author", because gscan flags the author block helper as deprecated. --}}
+{{#with author}}
+  <header class="container archive-header">
+    <div class="profile">
+      {{#if profile_image}}
+        <img
+          class="profile-photo"
+          src="{{img_url profile_image size="xs"}}"
+          srcset="{{img_url profile_image size="xs"}} 200w, {{img_url profile_image size="s"}} 400w"
+          sizes="128px"
+          alt=""
+          width="128"
+          height="128"
+        >
+      {{/if}}
+      <div>
+        <h1>{{name}}</h1>
+        {{#if bio}}
+          <p class="article-lede">{{bio}}</p>
+        {{/if}}
+        {{> profile-links}}
+      </div>
+    </div>
+  </header>
+{{/with}}
+
+<section class="container section" aria-labelledby="by-title">
+  <div class="section-head">
+    {{!-- with, not author.name: gscan reads that as the old post field. --}}
+    <h2 id="by-title">Posts by {{#with author}}{{name}}{{/with}}</h2>
+    <p class="archive-count">{{plural pagination.total empty="No posts yet" singular="% post" plural="% posts"}}</p>
+  </div>
+  <ol class="notices" role="list">
+    {{#foreach posts}}
+      {{> notice heading="h3"}}
+    {{/foreach}}
+  </ol>
+
+  {{pagination}}
+</section>
+
+<div class="section"></div>

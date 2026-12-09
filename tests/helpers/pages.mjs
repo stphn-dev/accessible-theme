@@ -11,6 +11,7 @@ export const PAGES = [
   { name: 'tag', path: '/tag/news/' },
   { name: 'tag page 2', path: '/tag/news/page/2/' },
   { name: 'author', path: '/author/marcus/' },
+  { name: 'author page 2', path: '/author/marcus/page/2/' },
   { name: 'kitchen sink', path: '/every-editor-card/' },
   { name: '404', path: '/this-page-does-not-exist/', pending: 'error.hbs' },
 ];
