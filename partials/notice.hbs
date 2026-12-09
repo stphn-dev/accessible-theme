@@ -1,0 +1,40 @@
+{{!--
+  One post in a list of notices (ol.notices), dated like a notice board.
+  Called inside {{#foreach posts}}, so the post is the context.
+  Parameters:
+    heading: "h2" under a page h1 (archives), "h3" under a section h2 (homepage).
+    lead: true for the first, larger notice, which shows the featured image.
+--}}
+<li>
+  <article class="notice{{#if lead}} notice--lead{{/if}}">
+    <time class="notice-date" datetime="{{date format="YYYY-MM-DD"}}">
+      <span class="notice-month">{{date format="MMM"}}</span>
+      <span class="notice-day">{{date format="D"}}</span>
+      <span class="visually-hidden"> {{date format="YYYY"}}</span>
+    </time>
+    <{{heading}} class="post-card-title">
+      <a href="{{url}}">{{title}}</a>
+    </{{heading}}>
+    <p class="post-card-excerpt">{{excerpt}}</p>
+    <p class="meta notice-meta">
+      {{#primary_tag}}
+        <a class="tag-pill" href="{{url}}">{{name}}</a>
+      {{/primary_tag}}
+      <span>{{reading_time}}</span>
+    </p>
+    {{#if lead}}
+      {{#if feature_image}}
+        <div class="notice-media">
+          <img
+            src="{{img_url feature_image size="m"}}"
+            srcset="{{img_url feature_image size="s"}} 400w, {{img_url feature_image size="m"}} 800w"
+            sizes="(min-width: 1100px) 400px, 100vw"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      {{/if}}
+    {{/if}}
+  </article>
+</li>

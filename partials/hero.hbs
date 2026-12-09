@@ -1,0 +1,27 @@
+{{!--
+  The big statement at the top of the homepage (and landing pages): an h1,
+  a lede, and an optional photo. Without a photo it's the plain hero:
+  statement on the left, lede on the right from 1100px.
+  Parameters: statement, lede (optional), photo (image URL, optional).
+  The photo is decorative (alt=""): the statement carries the meaning.
+--}}
+<section class="hero {{#if photo}}hero--cover{{else}}hero--plain{{/if}}" aria-labelledby="hero-title">
+  {{#if photo}}
+    <div class="hero-media">
+      <img
+        src="{{img_url photo size="l"}}"
+        srcset="{{img_url photo size="m"}} 800w, {{img_url photo size="l"}} 1200w, {{img_url photo size="xl"}} 2000w"
+        sizes="(min-width: 1100px) 1120px, 100vw"
+        alt=""
+        loading="eager"
+        decoding="async"
+      >
+    </div>
+  {{/if}}
+  <div class="hero-panel on-primary">
+    <h1 id="hero-title">{{statement}}</h1>
+    {{#if lede}}
+      <p class="hero-lede">{{lede}}</p>
+    {{/if}}
+  </div>
+</section>

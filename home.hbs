@@ -1,0 +1,20 @@
+{{!< default}}
+
+{{!-- The homepage ("/"). Ghost picks home.hbs for it without any setup;
+      index.hbs lists the older posts from /page/2/ on.
+      The hero comes from Ghost's own settings: site title, description and
+      Publication cover. --}}
+{{> hero statement=@site.title lede=@site.description photo=@site.cover_image}}
+
+{{#if posts}}
+  <section class="container section" aria-labelledby="news-title">
+    <div class="section-head">
+      <h2 id="news-title">Latest news</h2>
+    </div>
+    <ol class="notices" role="list">
+      {{#foreach posts}}
+        {{> notice heading="h3" lead=@first}}
+      {{/foreach}}
+    </ol>
+  </section>
+{{/if}}
