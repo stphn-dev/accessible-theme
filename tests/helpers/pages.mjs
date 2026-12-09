@@ -9,6 +9,7 @@ export const PAGES = [
   { name: 'page', path: '/about/' },
   { name: 'post list', path: '/page/2/' },
   { name: 'tag', path: '/tag/news/' },
+  { name: 'tag page 2', path: '/tag/news/page/2/' },
   { name: 'author', path: '/author/marcus/' },
   { name: 'kitchen sink', path: '/every-editor-card/' },
   { name: '404', path: '/this-page-does-not-exist/', pending: 'error.hbs' },
