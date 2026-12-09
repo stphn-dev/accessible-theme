@@ -2,7 +2,7 @@
   "You are here": the breadcrumb at the top of posts, pages, tag and author
   pages. Builds its trail from Ghost's context, so templates just include it.
   Posts: Home › primary tag › title. Pages: Home › title. Tag and author
-  pages: Home › name. The "You are here" label is visual only; screen readers
+  pages: Home › name. Post list from /page/2/: Home › Latest news. The "You are here" label is visual only; screen readers
   get the nav's own name.
 --}}
 <nav class="wayfinder" aria-label="Breadcrumb">
@@ -28,6 +28,14 @@
         <li aria-current="page">
           <span>{{title}}</span>
         </li>
+      {{/is}}
+
+      {{#is "paged"}}
+        {{#is "index"}}
+          <li aria-current="page">
+            <span>Latest news</span>
+          </li>
+        {{/is}}
       {{/is}}
 
       {{#is "tag"}}

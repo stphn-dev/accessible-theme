@@ -1,1 +1,28 @@
 {{!< default}}
+
+{{!--
+  The post list. With home.hbs in the theme, Ghost uses this for /page/2/
+  onward, so it continues the homepage's "Latest news" list. If home.hbs
+  were removed it would render "/" too, which is why the breadcrumb only
+  shows on later pages.
+--}}
+{{#is "paged"}}
+  {{> wayfinder}}
+{{/is}}
+
+<header class="container archive-header">
+  <h1>Latest news</h1>
+  <p class="archive-count">{{plural pagination.total empty="No posts yet" singular="% post" plural="% posts"}}</p>
+</header>
+
+<section class="container" aria-label="Posts">
+  <ol class="notices" role="list">
+    {{#foreach posts}}
+      {{> notice heading="h2"}}
+    {{/foreach}}
+  </ol>
+
+  {{pagination}}
+</section>
+
+<div class="section"></div>

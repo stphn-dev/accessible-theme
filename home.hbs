@@ -31,6 +31,10 @@
   <section class="container section" aria-labelledby="news-title">
     <div class="section-head">
       <h2 id="news-title">Latest news</h2>
+      {{!-- The way into index.hbs (/page/2/), only when there are more posts. --}}
+      {{#if pagination.next}}
+        <a class="route-link" href="{{page_url pagination.next}}">Older news {{> "icons/arrow"}}</a>
+      {{/if}}
     </div>
     <ol class="notices" role="list">
       {{#foreach posts}}

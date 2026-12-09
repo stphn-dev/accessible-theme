@@ -1,0 +1,29 @@
+{{!--
+  Rendered by Ghost's {{pagination}} helper, which passes prev, next, page
+  and pages. Real links in a labeled nav, 44 px targets (the sign's height).
+  An empty span holds each missing link's place, so the status stays centered.
+  Nothing renders when everything fits on one page.
+--}}
+{{#match pages ">" 1}}
+  <nav class="pagination" aria-label="Pagination">
+    {{#if prev}}
+      <a class="sign sign--outline sign--back" href="{{page_url prev}}" rel="prev">
+        <span class="sign-arrow">{{> "icons/arrow"}}</span>
+        Newer posts
+      </a>
+    {{else}}
+      <span></span>
+    {{/if}}
+
+    <p class="pagination-status">Page {{page}} of {{pages}}</p>
+
+    {{#if next}}
+      <a class="sign sign--outline" href="{{page_url next}}" rel="next">
+        Older posts
+        <span class="sign-arrow">{{> "icons/arrow"}}</span>
+      </a>
+    {{else}}
+      <span></span>
+    {{/if}}
+  </nav>
+{{/match}}

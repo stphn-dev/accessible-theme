@@ -770,6 +770,15 @@ main:has(.gh-content h1) .page-title--hidden { display: none; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-m); padding-top: var(--space-l); }
 .pagination-status { color: var(--muted); font-weight: 600; }
 .pagination .sign[aria-disabled="true"] { visibility: hidden; }
+/* "Newer posts" has no comp: the outline sign mirrored, arrow first and pointing back. */
+.sign--back { padding: var(--space-xs) 1.25rem var(--space-xs) var(--space-xs); }
+.sign--back .sign-arrow .icon { transform: scaleX(-1); }
+.sign--back:hover .sign-arrow { transform: translateX(-3px); }
+/* Two links and the status don't fit one phone line: status first, links below, "Older" kept right. */
+@media (width < 43.75em) {
+  .pagination:has(.sign--back) .pagination-status { order: -1; flex-basis: 100%; text-align: center; }
+  .pagination:has(.sign--back) > :last-child { margin-left: auto; }
+}
 
 /* ---------- On this page ---------- */
 .toc ol { padding-left: 1.5em; display: grid; gap: var(--space-2xs); }
