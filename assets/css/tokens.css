@@ -32,6 +32,11 @@
 
   --tap: 44px;
   --button-h: 48px;
+
+  /* Scrims over photos behind text (header card). The minimums that keep
+     4.5:1 over any pixel: 55% black under white text, 45% white under black. */
+  --scrim-dark: rgb(0 0 0 / 0.55);
+  --scrim-light: rgb(255 255 255 / 0.45);
 }
 
 @media (min-width: 43.75em) {

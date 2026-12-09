@@ -272,6 +272,38 @@
 .kg-header-card.kg-style-accent :is(h2, p) { color: var(--on-primary); }
 .kg-header-card.kg-style-accent .kg-header-card-button { background: var(--on-primary); color: var(--primary); }
 .kg-header-card:not(.kg-style-accent) :is(.kg-header-card-heading, .kg-header-card-subheading) { color: inherit; }
+/* Background image: the photo fills the card behind the text. Ghost picks
+   black or white text from the photo's average color, which guarantees
+   nothing where the letters sit, so a scrim covers the whole photo: dark
+   under white text, light under black text (maintainer's decision). */
+.kg-header-card:not(.kg-layout-split) > picture { position: absolute; inset: 0; }
+.kg-header-card:not(.kg-layout-split) > picture img { width: 100%; height: 100%; object-fit: cover; }
+.kg-header-card:not(.kg-layout-split):has(> picture)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-dark);
+}
+.kg-header-card:not(.kg-layout-split):has(> picture):has([data-text-color="#000000" i])::after { background: var(--scrim-light); }
+.kg-header-card:has(> picture) .kg-header-card-content { z-index: 1; }
+
+/* Split: image beside the text on wide screens, above it on phones.
+   kg-swapped puts the image on the right. */
+.kg-header-card.kg-layout-split .kg-header-card-content { display: grid; gap: var(--space-xl); align-items: center; }
+.kg-header-card.kg-layout-split .kg-header-card-image { width: 100%; border-radius: var(--radius-m); }
+@media (min-width: 50em) {
+  .kg-header-card.kg-layout-split .kg-header-card-content { grid-template-columns: 1fr 1fr; gap: var(--space-2xl); }
+  .kg-header-card.kg-layout-split.kg-swapped .kg-header-card-content > picture { order: 2; }
+}
+
+/* An accent button on any other background. Ghost gives it no fill and an
+   inline white text color, so !important is the only way to apply the
+   black-or-white rule (DESIGN-BRIEF §5). */
+.kg-header-card-button.kg-style-accent {
+  background: var(--primary);
+  color: var(--on-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--edge-primary);
+}
 
 /* ---------- Call to action card ---------- */
 .kg-cta-card {
