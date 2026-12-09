@@ -1,55 +1,11 @@
 {{!< default}}
 
-{{!-- Pages use this template too, until page.hbs exists. --}}
 {{#post}}
   {{> wayfinder}}
 
   <article>
-    <header class="reading article-header">
-      <h1>{{title}}</h1>
-
-      {{!-- Only a written excerpt: Ghost's automatic one repeats the first paragraph. --}}
-      {{#if custom_excerpt}}
-        <p class="article-lede">{{custom_excerpt}}</p>
-      {{/if}}
-
-      <div class="byline">
-        {{#primary_author}}
-          {{#if profile_image}}
-            <img src="{{img_url profile_image size="xs"}}" alt="" width="48" height="48">
-          {{/if}}
-        {{/primary_author}}
-        <div>
-          {{#foreach authors}}
-            <a class="byline-name" href="{{url}}">{{name}}</a>{{#unless @last}},{{/unless}}
-          {{/foreach}}
-          <p class="meta">
-            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D, YYYY"}}</time>
-            <span>{{reading_time}}</span>
-            {{#primary_tag}}
-              <a class="tag-pill" href="{{url}}">{{name}}</a>
-            {{/primary_tag}}
-          </p>
-        </div>
-      </div>
-    </header>
-
-    {{#if feature_image}}
-      <figure class="feature-image">
-        {{!-- No alt text written: alt="" rather than repeating the title right above it. --}}
-        <img
-          src="{{img_url feature_image size="m"}}"
-          srcset="{{img_url feature_image size="m"}} 800w, {{img_url feature_image size="l"}} 1200w, {{img_url feature_image size="xl"}} 2000w"
-          sizes="(min-width: 1100px) 960px, 100vw"
-          alt="{{feature_image_alt}}"
-          loading="eager"
-          decoding="async"
-        >
-        {{#if feature_image_caption}}
-          <figcaption>{{{feature_image_caption}}}</figcaption>
-        {{/if}}
-      </figure>
-    {{/if}}
+    {{> article-header byline=true}}
+    {{> feature-image}}
 
     <div class="gh-content section">
       {{content}}

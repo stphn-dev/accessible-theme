@@ -707,6 +707,9 @@ time, .num { font-variant-numeric: tabular-nums; }
 @media (min-width: 68.75em) { .article-header { padding-block: var(--space-3xl) var(--space-2xl); } }
 .article-header h1 { max-width: 22ch; }
 .article-lede { font-size: var(--lede); line-height: 1.5; color: var(--muted); margin-top: var(--space-m); }
+/* A page with its title switched off gets a hidden h1 (page.hbs), unless the
+   editor wrote their own h1. Without :has() support the page has two. */
+article:has(.gh-content h1) .page-title--hidden { display: none; }
 .byline { display: flex; align-items: center; gap: var(--space-s); margin-top: var(--space-l); }
 .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .byline .meta { font-size: 1rem; }

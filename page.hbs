@@ -1,0 +1,23 @@
+{{!< default}}
+
+{{#post}}
+  {{> wayfinder}}
+
+  <article>
+    {{!-- The editor's "Show title and feature image" switch. Off when the page
+          opens with its own header card, so the page doesn't get two. --}}
+    {{#if @page.show_title_and_feature_image}}
+      {{> article-header}}
+      {{> feature-image}}
+    {{else}}
+      {{!-- Every page needs an h1 (maintainer's decision). With the switch off,
+            screen readers still get the title as one. If the editor added their
+            own h1 (Ctrl+Shift+1), theme.css removes this one with :has(). --}}
+      <h1 class="visually-hidden page-title--hidden">{{title}}</h1>
+    {{/if}}
+
+    <div class="gh-content section">
+      {{content}}
+    </div>
+  </article>
+{{/post}}
