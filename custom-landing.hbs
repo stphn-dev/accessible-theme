@@ -1,0 +1,20 @@
+{{!< default}}
+
+{{!--
+  "Landing" in Ghost's template menu: a page hero from the page's own title,
+  excerpt and featured image (never the site cover), then full-width editor
+  content. With "Show title and feature image" off the page is built from
+  editor cards alone, so the h1 is kept for screen readers (hidden-title).
+  A header card first in the content takes over the hero (theme.css).
+--}}
+{{#post}}
+  {{#if @page.show_title_and_feature_image}}
+    {{> hero statement=title lede=custom_excerpt photo=feature_image}}
+  {{else}}
+    {{> hidden-title}}
+  {{/if}}
+
+  <div class="gh-content section">
+    {{content}}
+  </div>
+{{/post}}

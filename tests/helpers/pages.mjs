@@ -7,6 +7,7 @@ export const PAGES = [
   { name: 'home', path: '/' },
   { name: 'post', path: '/we-stopped-asking-for-proof-of-address-heres-what-happened/' },
   { name: 'page', path: '/about/' },
+  { name: 'landing', path: '/volunteer/' },
   { name: 'post list', path: '/page/2/' },
   { name: 'tag', path: '/tag/news/' },
   { name: 'tag page 2', path: '/tag/news/page/2/' },
