@@ -2,9 +2,30 @@
 
 {{!-- The homepage ("/"). Ghost picks home.hbs for it without any setup;
       index.hbs lists the older posts from /page/2/ on.
-      The hero comes from Ghost's own settings: site title, description and
+
+      Optional: a page with the slug "home". Its title, excerpt and featured
+      image become the hero, and its editor content follows it, so the
+      homepage is built in the editor like any other page. Without one, the
+      hero comes from Ghost's own settings: site title, description and
       Publication cover. --}}
-{{> hero statement=@site.title lede=@site.description photo=@site.cover_image}}
+{{#get "pages" filter="slug:home" limit="1" as |home_page|}}
+  {{#foreach home_page}}
+    {{!-- Always the hero: Ghost hides a page's "Show title and feature image"
+          switch from {{#get}}, so the homepage can't read it. --}}
+    {{#if feature_image}}
+      {{> hero statement=title lede=custom_excerpt photo=feature_image}}
+    {{else}}
+      {{> hero statement=title lede=custom_excerpt photo=@site.cover_image}}
+    {{/if}}
+
+    <div class="gh-content section">
+      {{content}}
+    </div>
+  {{else}}
+    {{!-- No "home" page: get still runs this block, with an empty list. --}}
+    {{> hero statement=@site.title lede=@site.description photo=@site.cover_image}}
+  {{/foreach}}
+{{/get}}
 
 {{#if posts}}
   <section class="container section" aria-labelledby="news-title">

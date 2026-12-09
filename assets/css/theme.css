@@ -707,9 +707,22 @@ time, .num { font-variant-numeric: tabular-nums; }
 @media (min-width: 68.75em) { .article-header { padding-block: var(--space-3xl) var(--space-2xl); } }
 .article-header h1 { max-width: 22ch; }
 .article-lede { font-size: var(--lede); line-height: 1.5; color: var(--muted); margin-top: var(--space-m); }
-/* A page with its title switched off gets a hidden h1 (page.hbs), unless the
-   editor wrote their own h1. Without :has() support the page has two. */
-article:has(.gh-content h1) .page-title--hidden { display: none; }
+/* A page with its title switched off gets a hidden h1 (partials/hidden-title),
+   unless the editor wrote their own h1. Without :has() support the page has two. */
+main:has(.gh-content h1) .page-title--hidden { display: none; }
+/* A homepage or page whose content opens with a header card uses that card
+   as its top of page, so the theme's own hero or title block steps aside.
+   Its h1 stays for screen readers (the card's heading is an h2). Posts keep
+   their title block. Without :has() support both show. */
+:is(.home-template, .page-template) main:has(.gh-content > .kg-header-card:first-child) :is(.hero, .article-header) {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+:is(.home-template, .page-template) main:has(.gh-content > .kg-header-card:first-child) :is(.hero-media, .hero-lede, .article-lede, .byline, .feature-image) { display: none; }
+:is(.home-template, .page-template) .gh-content:has(> .kg-header-card:first-child) { margin-top: 0; }
 .byline { display: flex; align-items: center; gap: var(--space-s); margin-top: var(--space-l); }
 .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .byline .meta { font-size: 1rem; }

@@ -78,6 +78,8 @@ That's five custom settings out of Ghost's limit of 20. Each new one must pass t
 - **Don't stack heroes.** Gate the template's page hero on `@page.show_title_and_feature_image`, so an editor who opens a page with a header card doesn't get two heroes.
 - **The theme README must say:** Ghost renders toggle-card and product-card titles as `<h4>`, which skips a heading level; that's reported upstream and the theme can't fix it. It must also say that an uploaded logo is assumed to include the wordmark (Ghost recommends 600 × 72).
 - **No `routes.yaml` required.** The theme works with Ghost's default routes and doesn't assume a site structure. `/` renders `home.hbs`, `/page/2/` onward `index.hbs`. There's no separate all-posts URL, so route links like "All news" go to pages that always exist (a post's primary tag page).
+- **Homepage:** `home.hbs` renders `/`. Optional theme convention: a page with the slug `home` is the homepage's editor content. Its title, excerpt and featured image (else the Publication cover) make the hero, and its content follows. Without one, the hero is the site title, description and Publication cover. The setup docs must say: the page also shows at `/home/`; its "Show title and feature image" switch has no effect on the homepage (Ghost hides it from `{{#get}}`); the slug must be exactly `home` (not `home-2`).
+- **A header card first takes over the top of the page.** On the homepage and pages, content that opens with Ghost's header card hides the theme's hero or title block (CSS `:has()`), keeping its `h1` for screen readers, since the card's heading is an `h2`. Posts keep their title block. The header card's own accessibility (editor-chosen colors, lazy top image) is M2 card work.
 - **Portal is Ghost's own UI.** Link to it (`data-portal="signup"`). Its accessibility problems are documented and reported upstream, not patched.
 
 ## 7. Ghost details to get right
@@ -119,7 +121,7 @@ Stop after each one with a summary: what changed, side-by-side screenshots, any 
 ## 9. Open questions (ask, don't decide)
 
 1. **Landing template name.** *Decided:* `custom-landing.hbs`. The hero is optional through the page's "Show title and feature image" switch (DESIGN-BRIEF §8).
-2. **Homepage content.** The hero lede, the door plates (hours, address, delivery) and the directory routes are hard-coded in the comp. Where do they live in Ghost: a `home` page read with `{{#get}}`, secondary navigation for the directory, custom settings, or the editor? This affects how many settings remain.
+2. **Homepage content.** *Decided:* the editor. A page with the slug `home`, read with `{{#get}}`, supplies the hero and the content below it (door plates, directory, buttons via a header card). No new settings. See section 6, "Homepage".
 3. **"On this page" on narrow pages.** Handlebars can't read the content's headings. The options are a small progressive-enhancement script (the page works without it; the box only appears with JS) or a box the editor writes by hand.
 4. **Header action.** The comp's header sign is "Subscribe" (Portal). Should it hide when members are off (`@site.members_enabled`), and can an org relabel it?
 5. **Footer columns.** The comp has three titled link columns plus an address. Ghost's secondary navigation is one flat list. Should the footer be one list, or be grouped by a naming convention?
