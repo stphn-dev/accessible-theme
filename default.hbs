@@ -7,7 +7,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{meta_title}}</title>
+    {{!-- meta_title gives error pages the bare site title; statusCode only exists on them. --}}
+    {{#if statusCode}}
+      <title>{{#match statusCode 404}}Page not found{{else}}Error {{statusCode}}{{/match}} · {{@site.title}}</title>
+    {{else}}
+      <title>{{meta_title}}</title>
+    {{/if}}
 
     {{!-- Plain <link> tags in cascade order, not @import, so they download in parallel. --}}
     <link rel="stylesheet" href="{{asset "css/tokens.css"}}">

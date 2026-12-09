@@ -1,0 +1,10 @@
+{{!< default}}
+
+{{!--
+  Every error except 404 (Ghost gives the code as statusCode). Same layout
+  as the 404, with a message that doesn't blame the link.
+--}}
+{{> error-sign
+  statement="Something went wrong."
+  lede=(concat "This page didn’t load (error " statusCode "). Try again in a moment, or use one of these routes:")
+}}

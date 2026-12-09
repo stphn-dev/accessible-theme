@@ -1,0 +1,33 @@
+{{!--
+  The body of both error pages: the static sign (always the no-image hero),
+  a way home, and the site's primary navigation as a directory, so every
+  route out is one the site owner already chose in Ghost admin.
+  Parameters: statement (the h1), lede.
+--}}
+<div class="error-sign">
+  <div class="hero hero--plain hero--static">
+    <div class="hero-panel on-primary">
+      <h1>{{statement}}</h1>
+      <p class="hero-lede">{{lede}}</p>
+      <div class="hero-actions">
+        <a class="sign sign--large" href="{{@site.url}}">
+          Go to the home page
+          <span class="sign-arrow">{{> "icons/arrow"}}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{#if @site.navigation}}
+  <section class="container" aria-labelledby="routes-title">
+    <div class="section-head">
+      <h2 id="routes-title">Main pages</h2>
+    </div>
+    <ul class="directory" role="list">
+      {{#foreach @site.navigation}}
+        {{> route href=url name=label}}
+      {{/foreach}}
+    </ul>
+  </section>
+{{/if}}

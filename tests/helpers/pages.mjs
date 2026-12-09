@@ -13,7 +13,7 @@ export const PAGES = [
   { name: 'author', path: '/author/marcus/' },
   { name: 'author page 2', path: '/author/marcus/page/2/' },
   { name: 'kitchen sink', path: '/every-editor-card/' },
-  { name: '404', path: '/this-page-does-not-exist/', pending: 'error.hbs' },
+  { name: '404', path: '/this-page-does-not-exist/' },
 ];
 
 export const PRESETS = /** @type {const} */ (['Clear', 'Warm', 'Bold']);
