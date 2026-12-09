@@ -122,7 +122,7 @@ Stop after each one with a summary: what changed, side-by-side screenshots, any 
 
 1. **Landing template name.** *Decided:* `custom-landing.hbs`. The hero is optional through the page's "Show title and feature image" switch (DESIGN-BRIEF §8).
 2. **Homepage content.** *Decided:* the editor. A page with the slug `home`, read with `{{#get}}`, supplies the hero and the content below it (door plates, directory, buttons via a header card). No new settings. See section 6, "Homepage".
-3. **"On this page" on narrow pages.** Handlebars can't read the content's headings. The options are a small progressive-enhancement script (the page works without it; the box only appears with JS) or a box the editor writes by hand.
+3. **"On this page" on narrow pages.** Handlebars can't read the content's headings. *Decided:* the editor writes the box in an HTML card first in the content (markup in the README); content.css keeps the plate's look inside `.gh-content`. A script was rejected: inserting the box after load shifts the layout (CLS).
 4. **Header action.** The comp's header sign is "Subscribe" (Portal). Should it hide when members are off (`@site.members_enabled`), and can an org relabel it?
 5. **Footer columns.** The comp has three titled link columns plus an address. Ghost's secondary navigation is one flat list. Should the footer be one list, or be grouped by a naming convention?
 6. **Theme name** (pending the poll).

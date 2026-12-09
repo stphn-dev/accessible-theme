@@ -787,6 +787,11 @@ main:has(.gh-content h1) .page-title--hidden { display: none; }
 .toc ol { padding-left: 1.5em; display: grid; gap: var(--space-2xs); }
 .toc a { display: inline-block; padding-block: 0.5rem; }
 
+.muted { color: var(--muted); }
+.mt-l { margin-top: var(--space-l); }
+.mt-xl { margin-top: var(--space-xl); }
+[hidden] { display: none !important; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: var(--space-4xl);

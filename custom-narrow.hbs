@@ -1,0 +1,31 @@
+{{!< default}}
+
+{{!--
+  "Narrow" in Ghost's template menu: policies and long text in the 600px
+  column, with the date of the last edit. No featured image. An "On this
+  page" box is the editor's own: an HTML card first in the content, using
+  the markup in the theme README (decided: no script reads the headings).
+--}}
+{{#post}}
+  {{> wayfinder}}
+
+  <article>
+    {{#if @page.show_title_and_feature_image}}
+      <header class="narrow article-header">
+        <h1>{{title}}</h1>
+        {{#if custom_excerpt}}
+          <p class="article-lede">{{custom_excerpt}}</p>
+        {{/if}}
+        <p class="meta mt-l">
+          <span>Last updated <time datetime="{{date updated_at format="YYYY-MM-DD"}}">{{date updated_at format="MMMM D, YYYY"}}</time></span>
+        </p>
+      </header>
+    {{else}}
+      {{> hidden-title}}
+    {{/if}}
+
+    <div class="gh-content is-narrow section">
+      {{content}}
+    </div>
+  </article>
+{{/post}}

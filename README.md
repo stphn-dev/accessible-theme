@@ -14,6 +14,26 @@ A free, MIT-licensed [Ghost](https://ghost.org) 6 theme for small nonprofits and
 - **Five theme settings** in Ghost Admin (Design → Theme): Preset, Color mode, Brand-colored header and footer, Secondary accent, and a Dark-mode logo.
 - **No third-party requests** from the theme, system fonts only, and pages that work without JavaScript.
 
+## "On this page" for narrow pages
+
+The **Narrow** page template (for policies and long text) can open with an "On this page" box. Add it yourself: put an **HTML card** first in the page and paste this, with one link per heading. Ghost gives each heading an id made from its text in lowercase, with hyphens for spaces ("Known problems" becomes `known-problems`).
+
+```html
+<nav class="plate toc" aria-labelledby="toc-title">
+  <div class="plate-head">
+    <h2 id="toc-title">On this page</h2>
+  </div>
+  <div class="plate-body">
+    <ol>
+      <li><a href="#first-heading">First heading</a></li>
+      <li><a href="#second-heading">Second heading</a></li>
+    </ol>
+  </div>
+</nav>
+```
+
+The theme doesn't build this box with a script: it would appear after the page loads and push the text down. If you rename a heading, update its link too.
+
 ## Known limits
 
 - **Ghost renders toggle-card and product-card titles as `<h4>`**, which can skip a heading level. That's in Ghost's own card markup, so the theme can't fix it; it's reported upstream.

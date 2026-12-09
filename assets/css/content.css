@@ -40,6 +40,13 @@
 .gh-content :is(ul, ol):not(.kg-card *) { padding-left: 1.4em; }
 .gh-content li + li { margin-top: 0.4em; }
 .gh-content li::marker { color: var(--muted); }
+
+/* "On this page" written by the editor in an HTML card (custom-narrow.hbs):
+   keep the plate's own heading size and list spacing, and when the box opens
+   the content, sit it under the header the way the comp does. */
+.gh-content .plate-head :is(h2, h3) { font-size: 1.1875rem; }
+.gh-content .toc li + li { margin-top: 0; }
+.gh-content.section:has(> .toc:first-child) { margin-top: 0; }
 .gh-content strong { font-weight: 700; }
 
 .gh-content hr {
