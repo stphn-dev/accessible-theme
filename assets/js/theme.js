@@ -153,7 +153,96 @@ function initScrollers() {
   new ResizeObserver(update).observe(document.documentElement);
 }
 
+/**
+ * Video and audio cards. With card_assets off, Ghost's own player script
+ * never loads, so its controls are dead. Replace them with the Video.js 10
+ * player (self-hosted in assets/vendor/videojs, Neutral skin), loaded only on
+ * pages that have a media card. If it can't load, fall back to the browser's
+ * own controls so the media still plays.
+ */
+async function initMedia() {
+  const videos = document.querySelectorAll('.kg-video-card');
+  const audios = document.querySelectorAll('.kg-audio-card');
+  if (!videos.length && !audios.length) return;
+
+  // Built by scripts/vendor-videojs.mjs: one file per player.
+  const base = new URL('../vendor/videojs/', import.meta.url);
+  try {
+    await Promise.all([
+      videos.length ? import(new URL('video.js', base).href) : null,
+      audios.length ? import(new URL('audio.js', base).href) : null,
+    ]);
+  } catch {
+    document.querySelectorAll('.kg-video-card video, .kg-audio-card audio').forEach((media) => {
+      /** @type {HTMLMediaElement} */ (media).controls = true;
+    });
+    return;
+  }
+
+  videos.forEach((card) => {
+    const container = card.querySelector('.kg-video-container');
+    const video = /** @type {HTMLVideoElement | null} */ (card.querySelector('video'));
+    if (!container || !video) return;
+    const { kgCustomThumbnail, kgThumbnail } = /** @type {HTMLElement} */ (card).dataset;
+    // Ghost paints the thumbnail as an inline background behind a blank
+    // poster; give the player the real poster instead.
+    video.poster = kgCustomThumbnail || kgThumbnail || '';
+    const ratio = video.width && video.height ? `${video.width} / ${video.height}` : '16 / 9';
+    video.removeAttribute('style');
+    const skin = document.createElement('video-neutral-skin');
+    skin.style.aspectRatio = ratio;
+    skin.append(video);
+    const player = document.createElement('video-player');
+    player.append(skin);
+    container.replaceChildren(player);
+    const caption = card.querySelector('figcaption')?.textContent?.trim();
+    finishPlayer(skin, caption ? `Video: ${caption}` : 'Video');
+  });
+
+  audios.forEach((card) => {
+    const playerContainer = card.querySelector('.kg-audio-player-container');
+    const audio = card.querySelector('audio');
+    if (!playerContainer || !audio) return;
+    card.querySelector('.kg-audio-player')?.remove();
+    card.querySelector('.kg-audio-thumbnail.placeholder')?.remove();
+    // Ghost's thumbnail is decorative but ships with alt="audio-thumbnail".
+    const thumb = /** @type {HTMLImageElement | null} */ (card.querySelector('img.kg-audio-thumbnail'));
+    if (thumb && thumb.getAttribute('src')) thumb.alt = '';
+    else thumb?.remove();
+    const skin = document.createElement('audio-neutral-skin');
+    skin.append(audio);
+    const player = document.createElement('audio-player');
+    player.append(skin);
+    playerContainer.append(player);
+    const title = card.querySelector('.kg-audio-title')?.textContent?.trim();
+    finishPlayer(skin, title ? `Audio: ${title}` : 'Audio');
+  });
+}
+
+/**
+ * Two fixes inside the skin's shadow root, once it has rendered:
+ * - Name the player. It's a group called "Media player" until the page names
+ *   it, on a <media-container> in the shadow root.
+ * - Make the time display plain text. As a toggle button it's named "Show
+ *   remaining time, 1 second elapsed." while it shows "0:01", which fails
+ *   Label in Name (WCAG 2.5.3), and its label can't be reworded to match.
+ *   Only the elapsed/remaining switch is lost. To report to Video.js.
+ * Both reach into the packaged skin, which Video.js doesn't promise to keep
+ * stable; the axe tests catch it if an upgrade changes either.
+ * @param {HTMLElement} skin @param {string} name
+ */
+async function finishPlayer(skin, name) {
+  await customElements.whenDefined(skin.localName);
+  for (let frame = 0; frame < 30 && !skin.shadowRoot?.querySelector('media-container'); frame++) {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  }
+  const root = skin.shadowRoot;
+  root?.querySelector('media-container')?.setAttribute('aria-label', name);
+  root?.querySelectorAll('media-time[toggle]').forEach((time) => time.removeAttribute('toggle'));
+}
+
 initMenu();
 initToggles();
 initSignupCards();
 initScrollers();
+initMedia();

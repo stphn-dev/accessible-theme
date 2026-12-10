@@ -34,7 +34,7 @@ for (const preset of PRESETS) {
           const reached = new Set();
           /** @type {string[]} */
           const unseen = [];
-          for (let i = 0; i < expected.length + 5; i++) {
+          for (let i = 0; i < expected.length + 20; i++) {
             await page.keyboard.press('Tab');
             const focused = await focusedElement(page);
             if (!focused) continue;
@@ -87,12 +87,19 @@ function overflowingElements(page) {
 
 /**
  * Give every control a Tab can land on a test id, and list them in page order.
+ * Looks inside open shadow roots too: the media players (Video.js) render
+ * their controls there.
  * @param {import('@playwright/test').Page} page
  */
 function markFocusables(page) {
   return page.evaluate(() => {
     const selector = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, iframe, audio[controls], video[controls], [tabindex]';
-    return [...document.querySelectorAll(selector)]
+    /** @param {Document | ShadowRoot} root @returns {Element[]} */
+    const deep = (root) => [...root.querySelectorAll('*')].flatMap((el) => [
+      ...(el.matches(selector) ? [el] : []),
+      ...(el.shadowRoot ? deep(el.shadowRoot) : []),
+    ]);
+    return deep(document)
       .filter((el) => {
         const html = /** @type {HTMLElement} */ (el);
         return html.tabIndex >= 0 && !html.matches(':disabled') && !html.closest('[inert]') && html.checkVisibility({ visibilityProperty: true });
@@ -113,7 +120,9 @@ function markFocusables(page) {
  */
 function focusedElement(page) {
   return page.evaluate(() => {
-    const el = document.activeElement;
+    let el = document.activeElement;
+    // Inside a web component, activeElement is the host: follow it to the control.
+    while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
     if (!el || el === document.body) return null;
     /** @param {Element} node */
     const ring = (node) => {
@@ -125,8 +134,19 @@ function focusedElement(page) {
       visible = ring(parent);
     }
     const text = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    /** @param {Element} node */
+    const markLate = (node) => {
+      const counter = /** @type {{ lateFocus?: number }} */ (window);
+      counter.lateFocus = (counter.lateFocus ?? 0) + 1;
+      const id = `late-${counter.lateFocus}`;
+      node.setAttribute('data-test-focus', id);
+      return id;
+    };
     return {
-      id: el.getAttribute('data-test-focus') ?? `unmarked ${el.tagName}`,
+      // A control that wasn't listed up front (one a component rendered
+      // later) gets its own id here, so two of the same tag aren't mistaken
+      // for focus wrapping around.
+      id: el.getAttribute('data-test-focus') ?? markLate(el),
       label: `${el.tagName.toLowerCase()} "${text}"`,
       visible,
     };

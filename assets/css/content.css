@@ -382,7 +382,28 @@
 .kg-signup-card-form.success .kg-signup-card-success,
 .kg-signup-card-form.error .kg-signup-card-error { display: block; font-weight: 700; }
 
-/* ---------- Embed / video / audio (placeholders in the demo) ---------- */
+/* ---------- Video and audio (Video.js 10 player, theme.js initMedia) ----------
+   Ghost's own controls are dead without its card script, so they never show.
+   The player's public settings take the preset's tokens. */
+.kg-video-overlay, .kg-video-player-container, .kg-audio-player, .kg-audio-thumbnail.placeholder { display: none; }
+:is(video-neutral-skin, audio-neutral-skin) {
+  display: block;
+  width: 100%;
+  --media-accent-color: var(--primary);
+  --media-accent-text-color: var(--on-primary);
+  --media-border-radius: var(--radius-m);
+  --media-font-family: var(--font-body);
+  --media-focus-ring-color: var(--focus-ring);
+  --media-scale-unit: 1rem;
+  --media-controls-before-start: visible;
+}
+.kg-audio-card { display: grid; gap: var(--space-s); }
+/* The title and the player share Ghost's container, so the card's gap misses them. */
+.kg-audio-player-container { display: grid; gap: var(--space-s); }
+.kg-audio-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; }
+.kg-audio-thumbnail { width: 4rem; height: 4rem; object-fit: cover; border-radius: var(--radius-s); }
+
+/* ---------- Embed ---------- */
 .kg-embed-card, .kg-video-card, .kg-audio-card { display: grid; }
 .media-placeholder {
   display: grid;
