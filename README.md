@@ -36,11 +36,13 @@ The theme doesn't build this box with a script: it would appear after the page l
 
 ## Known limits
 
-- **Ghost renders toggle-card and product-card titles as `<h4>`**, which can skip a heading level. That's in Ghost's own card markup, so the theme can't fix it; it's reported upstream.
+- **Ghost renders toggle-card and product-card titles as `<h4>`**, which can skip a heading level. That's in Ghost's own card markup, so the theme can't fix it.
 - **An uploaded logo is assumed to include its wordmark.** The theme never prints the site title next to an image logo. Ghost recommends a logo of 600 × 72 px. Without a logo, the site title is shown instead.
-- **Portal** (Ghost's sign-up and account pop-up) is Ghost's own interface. The theme links to it but doesn't restyle it; its accessibility issues are reported to Ghost.
-- **Search is Ghost's own search window.** The header's Search button opens it (on small screens it's the last row of the Menu), and so does Ctrl+K or Cmd+K. When it closes, the theme puts focus back where it was. Inside the window, the "Posts" label and the result excerpts are below 4.5:1 contrast. The theme can't restyle Ghost's window; this is still to be reported to Ghost. Search needs JavaScript, so the button only appears with it.
+- **Portal** (Ghost's sign-up and account pop-up) is Ghost's own interface. The theme links to it but doesn't restyle it, and it hasn't been audited yet.
+- **Search is Ghost's own search window.** The header's Search button opens it (on small screens it's the last row of the Menu), and so does Ctrl+K or Cmd+K. When it closes, the theme puts focus back where it was. Inside the window, the "Posts" label and the result excerpts are below 4.5:1 contrast. The theme can't restyle Ghost's window. Search needs JavaScript, so the button only appears with it.
 - **No comments.** Ghost's comments fail WCAG AA: text contrast, a button with no name, and skipped heading levels. They also make every visitor's browser load commenters' pictures from Gravatar. So the theme leaves them out, and Ghost's Commenting setting has no effect with it. To add them anyway, put `{{comments}}` in `post.hbs` after the closing `</footer>`; the theme's accessibility promise doesn't cover them.
+
+Problems in Ghost's and Video.js's own code, and what the theme does about each, are tracked in [docs/UPSTREAM.md](docs/UPSTREAM.md).
 
 ## Developing
 
@@ -119,6 +121,7 @@ GitHub Actions ([.github/workflows/check.yml](.github/workflows/check.yml)) runs
 - [docs/DESIGN-BRIEF.md](docs/DESIGN-BRIEF.md): the rules: what users can and can't change, color, components, and how accessibility is checked.
 - [docs/DESIGN.md](docs/DESIGN.md): the design system.
 - [docs/BUILD.md](docs/BUILD.md): how the comps map to Ghost, decisions made, and the milestones.
+- [docs/UPSTREAM.md](docs/UPSTREAM.md): accessibility problems in Ghost's and Video.js's own code, what the theme does about each, and whether they're reported.
 - [AGENTS.md](AGENTS.md): the working rules, for people and AI agents alike.
 
 ## Contributing
