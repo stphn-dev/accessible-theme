@@ -1,0 +1,40 @@
+{{!--
+  What {{content}} shows when a visitor can't read a post or page: Ghost's
+  free preview (everything above the editor's paywall card), then this plate.
+  Replaces Ghost's own box, which sets text in the accent color. The wording
+  is Ghost's, so its translations can be reused. The links open Portal, which
+  needs JavaScript.
+--}}
+{{{html}}}
+<section class="plate gated" aria-labelledby="gated-title">
+  <div class="plate-head">
+    {{> "icons/lock"}}
+    <h2 id="gated-title">
+      {{#has visibility="paid"}}
+        This {{#is "page"}}page{{else}}post{{/is}} is for paying subscribers only
+      {{else has visibility="tiers"}}
+        This {{#is "page"}}page{{else}}post{{/is}} is for subscribers on the {{tiers separator=", " lastSeparator=" and "}} only
+      {{else}}
+        This {{#is "page"}}page{{else}}post{{/is}} is for subscribers only
+      {{/has}}
+    </h2>
+  </div>
+  <div class="plate-body">
+    {{#if @member}}
+      <p>Your current plan doesn’t include it.</p>
+      <a class="sign" href="#/portal/account/plans" data-portal="account/plans">
+        Upgrade your account
+        <span class="sign-arrow">{{> "icons/arrow"}}</span>
+      </a>
+    {{else}}
+      <a class="sign" href="#/portal/signup" data-portal="signup">
+        Subscribe now
+        <span class="sign-arrow">{{> "icons/arrow"}}</span>
+      </a>
+      <p>
+        Already have an account?
+        <a href="#/portal/signin" data-portal="signin">Sign in</a>
+      </p>
+    {{/if}}
+  </div>
+</section>

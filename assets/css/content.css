@@ -30,6 +30,9 @@
 .gh-content > :is(h2, h3, h4) + * { margin-top: 0.6em; }
 .gh-content > .kg-card + *, .gh-content > * + .kg-card { margin-top: 2em; }
 .gh-content > .kg-width-full + *, .gh-content > * + .kg-width-full { margin-top: 3em; }
+/* The members box after a free preview (partials/content-cta.hbs). */
+.gh-content > * + .gated { margin-top: 2em; }
+.gated .plate-body > .sign + p { margin-top: var(--space-m); }
 .gh-content > :first-child { margin-top: 0; }
 
 .gh-content h2 { font-size: var(--h2); }

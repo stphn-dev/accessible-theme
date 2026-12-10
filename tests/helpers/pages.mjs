@@ -6,6 +6,7 @@
 export const PAGES = [
   { name: 'home', path: '/' },
   { name: 'post', path: '/we-stopped-asking-for-proof-of-address-heres-what-happened/' },
+  { name: 'members-only post', path: '/volunteer-briefing-the-december-schedule/' },
   { name: 'page', path: '/about/' },
   { name: 'landing', path: '/volunteer/' },
   { name: 'narrow', path: '/accessibility/' },
