@@ -86,7 +86,7 @@ That's five custom settings out of Ghost's limit of 20. Each new one must pass t
 
 - `package.json`: `"card_assets": false`, `image_sizes` matching the comp `sizes` attributes, the custom settings above, and `posts_per_page`.
 - Images: `{{img_url feature_image size="…"}}` with `srcset` and `sizes`, real alt text (`feature_image_alt`), `loading="lazy"` except the hero image.
-- The signup band is Ghost's members form (`data-members-form="signup"`, `data-members-email`), with success and error messages announced (`role="status"` / `role="alert"`) and tied to the field.
+- **The signup band is Ghost's Signup card**, added in the editor (reusable as a Snippet), not hard-coded in the shell. theme.js gives it a visible label and announces success and errors (`role="status"` / `role="alert"`). Its showing is left to Ghost: Portal reveals it once its script loads, so it doesn't appear without JavaScript. If that shows up as a layout shift in Lighthouse, revisit it then.
 - The header and footer navigation use `{{navigation}}` and `{{navigation type="secondary"}}` with custom `partials/navigation.hbs`, keeping `aria-current="page"`.
 - The wayfinder breadcrumb is built from the context (`{{#is}}`, primary tag, author). It doesn't appear on the homepage.
 - Pagination is real links with 44 px targets, inside a labeled `nav`.
@@ -111,7 +111,7 @@ Stop after each one with a summary: what changed, side-by-side screenshots, any 
     - Report in the M0 summary how long each job takes.
   - A failure blocks the merge once the maintainer makes both jobs required checks in the repo's branch protection settings. That step is the maintainer's: list it in the M0 summary.
   Start the page list with whatever exists; each milestone adds its templates to it.
-- **M1: Shell.** `default.hbs` with the `<html>` attributes from settings, the accent `<style>`, skip link, header with logo states and the Menu disclosure, footer, signup band, wayfinder. Brand header on and off.
+- **M1: Shell.** `default.hbs` with the `<html>` attributes from settings, the accent `<style>`, skip link, header with logo states and the Menu disclosure, footer, wayfinder. (The signup band became the editor's Signup card; see section 7.) Brand header on and off.
 - **M2: Post and page.** `post.hbs`, `page.hbs`, featured image on and off, related posts ("Keep reading" directory), every editor card on the kitchen-sink page in every preset.
 - **M3: Homepage.** `home.hbs`: hero with cover on and off, the door plates, the directory, the latest notices. Content source per section 9.
 - **M4: Archives.** `index.hbs`, `tag.hbs`, `author.hbs`, pagination.
