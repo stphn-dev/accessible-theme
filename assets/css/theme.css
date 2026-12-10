@@ -679,7 +679,8 @@ time, .num { font-variant-numeric: tabular-nums; }
 .field { display: grid; gap: var(--space-xs); }
 .field label { font-weight: 700; }
 .field-hint { font-size: var(--small); color: var(--muted); }
-.input {
+.input,
+.kg-signup-card-input {
   width: 100%;
   min-height: var(--button-h);
   padding: var(--space-s) var(--space-m);
@@ -688,8 +689,8 @@ time, .num { font-variant-numeric: tabular-nums; }
   border: 2px solid var(--border);
   border-radius: var(--radius-m);
 }
-.input:hover { border-color: var(--text); }
-.input:focus-visible { outline-offset: 2px; border-color: var(--text); }
+:is(.input, .kg-signup-card-input):hover { border-color: var(--text); }
+:is(.input, .kg-signup-card-input):focus-visible { outline-offset: 2px; border-color: var(--text); }
 .input[aria-invalid="true"] { border-color: var(--text); border-style: dashed; }
 .field-error {
   display: flex;

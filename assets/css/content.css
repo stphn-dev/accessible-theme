@@ -192,7 +192,10 @@
 .kg-btn-accent { background: var(--primary); color: var(--on-primary); border: 1px solid var(--edge-primary); }
 .kg-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* ---------- Bookmark ---------- */
+/* ---------- Bookmark ----------
+   The thumbnail goes beside the text when the card itself is wide enough,
+   so the layout holds in the narrow column and in wide sections alike. */
+.kg-bookmark-card { container-type: inline-size; }
 .kg-bookmark-container {
   display: grid;
   border: var(--rule) solid var(--border);
@@ -201,7 +204,7 @@
   color: var(--text);
   text-decoration: none;
 }
-@media (min-width: 43.75em) { .kg-bookmark-container { grid-template-columns: 1fr 12.5rem; } }
+@container (min-width: 32rem) { .kg-bookmark-container { grid-template-columns: 1fr 12.5rem; } }
 .kg-bookmark-container:hover { background: var(--alt); }
 .kg-bookmark-container:hover .kg-bookmark-title { text-decoration: underline; }
 .kg-bookmark-content { padding: var(--space-l); display: grid; gap: var(--space-xs); align-content: start; }
@@ -209,6 +212,7 @@
 .kg-bookmark-description { color: var(--muted); font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .kg-bookmark-metadata { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--small); color: var(--muted); }
 .kg-bookmark-icon { width: 1.25rem; height: 1.25rem; }
+.kg-bookmark-author { font-weight: 600; }
 .kg-bookmark-publisher::before { content: "·"; margin-right: var(--space-xs); }
 .kg-bookmark-thumbnail img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
 
@@ -326,13 +330,57 @@
 .kg-cta-text > * + * { margin-top: 0.6em; }
 .kg-cta-sponsor-label { padding: var(--space-s) var(--space-xl); border-bottom: var(--rule) solid var(--hair); font-size: var(--small); font-weight: 700; color: var(--muted); }
 
-/* ---------- Signup card ---------- */
+/* Ghost's button-style controls on the editor's cards (CTA, signup): the
+   sign's size and type. Ghost sets the colors inline from the editor's
+   choice, except the accent style, below. */
+:is(.kg-cta-button, .kg-signup-card-button) {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--button-h);
+  padding: var(--space-xs) 1.375rem;
+  border: 0;
+  border-radius: var(--radius-m);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.kg-cta-button:hover, .kg-signup-card-button:hover .kg-signup-card-button-default { text-decoration: underline; text-decoration-thickness: 2px; }
+/* The accent style: Ghost gives it no fill and an inline white text color,
+   so !important is the only way to apply the black-or-white rule
+   (DESIGN-BRIEF §5), as on the header card. */
+:is(.kg-cta-button, .kg-signup-card-button).kg-style-accent {
+  background: var(--primary);
+  color: var(--on-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--edge-primary);
+}
+
+/* ---------- Signup card ----------
+   Ghost sets the background and text colors inline from the editor's
+   choice; theme.js gives the form that text color, a visible label and
+   announcements (initSignupCards). */
 .kg-signup-card { padding: var(--space-3xl) var(--gutter); background: var(--tint); border-block: var(--rule) solid var(--hair); }
 .kg-signup-card-content { max-width: 40rem; margin-inline: auto; display: grid; gap: var(--space-m); }
-.kg-signup-card-heading { font-size: var(--h2); }
+.kg-signup-card-text { display: grid; gap: var(--space-m); }
+.kg-signup-card-text.kg-align-center { text-align: center; }
+.gh-content .kg-signup-card-heading { margin: 0; font-size: var(--h2); }
 .kg-signup-card-subheading { color: var(--text); }
-.kg-signup-card-form { display: grid; gap: var(--space-s); margin-top: var(--space-s); }
+.kg-signup-card-form { display: grid; gap: var(--space-s); margin-top: var(--space-s); text-align: left; }
+.kg-signup-card-label { font-weight: 700; }
+.kg-signup-card-fields { display: grid; gap: var(--space-s); }
+@media (min-width: 43.75em) { .kg-signup-card-fields { grid-template-columns: 1fr auto; } }
+.kg-signup-card-button { gap: var(--space-s); }
 .kg-signup-card-disclaimer { font-size: var(--small); color: var(--muted); }
+/* Ghost's members script marks the form loading, success or error. Only the
+   current state shows; the button keeps its text while it loads. */
+.kg-signup-card-button-loading,
+.kg-signup-card-success,
+.kg-signup-card-error { display: none; }
+.kg-signup-card-button-loading svg { width: 1.25em; height: 1.25em; }
+.kg-signup-card-form.loading .kg-signup-card-button-loading { display: inline-flex; }
+.kg-signup-card-form.success .kg-signup-card-success,
+.kg-signup-card-form.error .kg-signup-card-error { display: block; font-weight: 700; }
 
 /* ---------- Embed / video / audio (placeholders in the demo) ---------- */
 .kg-embed-card, .kg-video-card, .kg-audio-card { display: grid; }
