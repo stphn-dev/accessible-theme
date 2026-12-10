@@ -177,8 +177,9 @@
 
 /* ---------- Button card ---------- */
 .kg-button-card { display: flex; }
+.kg-button-card.kg-align-left { justify-content: flex-start; }
 .kg-button-card.kg-align-center { justify-content: center; }
-.kg-btn {
+:is(.kg-btn, .kg-product-card-button) {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--button-h);
   padding: var(--space-xs) 1.375rem;
@@ -189,8 +190,8 @@
   background: var(--text);
   color: var(--bg);
 }
-.kg-btn-accent { background: var(--primary); color: var(--on-primary); border: 1px solid var(--edge-primary); }
-.kg-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+:is(.kg-btn-accent, .kg-product-card-btn-accent) { background: var(--primary); color: var(--on-primary); border: 1px solid var(--edge-primary); }
+:is(.kg-btn, .kg-product-card-button):hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---------- Bookmark ----------
    The thumbnail goes beside the text when the card itself is wide enough,
@@ -230,17 +231,25 @@
 }
 .kg-file-card-container:hover { background: var(--alt); }
 .kg-file-card-container:hover .kg-file-card-title { text-decoration: underline; }
+.kg-file-card-contents { min-width: 0; }
 .kg-file-card-title { font-weight: 700; font-size: 1.125rem; }
 .kg-file-card-caption { color: var(--muted); font-size: 1rem; }
-.kg-file-card-metadata { display: flex; gap: var(--space-s); font-size: var(--small); color: var(--muted); margin-top: var(--space-2xs); }
+/* Ghost 6 renders the title and caption even when they're blank. */
+:is(.kg-file-card-title, .kg-file-card-caption):empty { display: none; }
+.kg-file-card-metadata { display: flex; flex-wrap: wrap; column-gap: var(--space-s); font-size: var(--small); color: var(--muted); margin-top: var(--space-2xs); }
+.kg-file-card-filename { overflow-wrap: anywhere; }
+.kg-file-card-filesize { white-space: nowrap; }
 .kg-file-card-icon {
   display: grid; place-items: center; flex: none;
   width: 3.25rem; height: 3.25rem;
   background: var(--primary); color: var(--on-primary);
   border: 1px solid var(--edge-primary);
   border-radius: var(--radius-m);
-  font-size: 1.5rem;
 }
+/* The tile is the frame, so Ghost's circle around the arrow goes. */
+.kg-file-card-icon svg { width: 1.75rem; height: 1.75rem; }
+.kg-file-card-icon circle { display: none; }
+.kg-file-card-icon :is(polyline, line) { stroke-width: 2px; }
 
 /* ---------- Product card ---------- */
 .kg-product-card-container {
@@ -252,9 +261,14 @@
   border-radius: var(--radius-l);
 }
 .kg-product-card-image { width: 100%; border-radius: var(--radius-m); aspect-ratio: 3 / 2; object-fit: cover; }
+.kg-product-card-title-container { display: flex; justify-content: space-between; align-items: start; gap: var(--space-m); }
 .kg-product-card-title { font-size: var(--h3); }
-.kg-product-card-rating { display: flex; gap: 2px; font-size: 1.125rem; }
+/* Filled stars against outlined ones, so the rating doesn't rest on color. */
+.kg-product-card-rating { display: flex; gap: var(--space-2xs); color: var(--text); }
+.kg-product-card-rating-star svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5px; }
+.kg-product-card-rating-active svg { fill: currentColor; }
 .kg-product-card-description { color: var(--muted); }
+.kg-product-card-description > * + * { margin-top: 0.8em; }
 .kg-product-card-button { justify-self: stretch; }
 
 /* ---------- Header card (v2) ----------
@@ -386,6 +400,12 @@
    Ghost's own controls are dead without its card script, so they never show.
    The player's public settings take the preset's tokens. */
 .kg-video-overlay, .kg-video-player-container, .kg-audio-player, .kg-audio-thumbnail.placeholder { display: none; }
+/* Their parts, listed so gscan sees them handled. */
+:is(.kg-video-large-play-icon, .kg-video-play-icon, .kg-video-pause-icon, .kg-video-time, .kg-video-current-time,
+  .kg-video-duration, .kg-video-seek-slider, .kg-video-playback-rate, .kg-video-mute-icon, .kg-video-unmute-icon,
+  .kg-video-volume-slider, .kg-video-hide, .kg-audio-play-icon, .kg-audio-pause-icon, .kg-audio-time,
+  .kg-audio-current-time, .kg-audio-duration, .kg-audio-seek-slider, .kg-audio-playback-rate,
+  .kg-audio-mute-icon, .kg-audio-unmute-icon, .kg-audio-volume-slider) { display: none; }
 :is(video-neutral-skin, audio-neutral-skin) {
   display: block;
   width: 100%;
@@ -404,7 +424,7 @@
 .kg-audio-thumbnail { width: 4rem; height: 4rem; object-fit: cover; border-radius: var(--radius-s); }
 
 /* ---------- Embed ---------- */
-.kg-embed-card, .kg-video-card, .kg-audio-card { display: grid; }
+.kg-embed-card, .kg-video-card, .kg-video-container, .kg-audio-card { display: grid; }
 .media-placeholder {
   display: grid;
   place-items: center;
@@ -425,11 +445,11 @@ sup a { padding-inline: 2px; }
 
 /* Ghost's button-style cards speak the sign vocabulary: a drawn arrow tile,
    cut out of a square in the button's text color. */
-:is(.kg-btn, .kg-header-card-button, .kg-cta-button) {
+:is(.kg-btn, .kg-header-card-button, .kg-cta-button, .kg-product-card-button) {
   gap: var(--space-m);
   padding-right: var(--space-xs);
 }
-:is(.kg-btn, .kg-header-card-button, .kg-cta-button)::after {
+:is(.kg-btn, .kg-header-card-button, .kg-cta-button, .kg-product-card-button)::after {
   content: "";
   width: 2rem;
   height: 2rem;
@@ -441,8 +461,8 @@ sup a { padding-inline: 2px; }
   mask-composite: exclude;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-:is(.kg-btn, .kg-header-card-button, .kg-cta-button):hover::after { transform: translateX(3px); }
+:is(.kg-btn, .kg-header-card-button, .kg-cta-button, .kg-product-card-button):hover::after { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) {
-  :is(.kg-btn, .kg-header-card-button, .kg-cta-button):hover::after { transform: none; }
+  :is(.kg-btn, .kg-header-card-button, .kg-cta-button, .kg-product-card-button):hover::after { transform: none; }
 }
 .kg-product-card-button { justify-content: space-between; }

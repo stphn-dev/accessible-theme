@@ -1,7 +1,8 @@
 // Theme behavior. Pages work without this file: the nav shows as a list and
 // toggle cards show their content. This adds the Menu disclosure, accessible
 // toggle cards, labels and announcements for signup cards, and keyboard
-// access to code blocks and tables that scroll sideways.
+// access to code blocks and tables that scroll sideways, names for file and
+// product card parts, and the Video.js players for video and audio cards.
 
 /** Mobile Menu button: a disclosure with aria-expanded and aria-controls. */
 function initMenu() {
@@ -154,6 +155,32 @@ function initScrollers() {
 }
 
 /**
+ * Names Ghost's file and product card markup gets wrong:
+ * - The file card's icon carries <title>download-circle</title>, which ends
+ *   up in the link's name ("… 1 MB download-circle").
+ * - Product card stars are five unlabeled SVGs; name the row "Rated N out of 5".
+ * - The product button opens a new tab without saying so (WCAG G201).
+ */
+function initCardLabels() {
+  document.querySelectorAll('.kg-file-card-icon svg').forEach((svg) => {
+    svg.querySelector('title')?.remove();
+    svg.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.kg-product-card-rating').forEach((rating) => {
+    const stars = rating.querySelectorAll('.kg-product-card-rating-active').length;
+    rating.setAttribute('role', 'img');
+    rating.setAttribute('aria-label', `Rated ${stars} out of 5`);
+    rating.querySelectorAll('svg').forEach((svg) => svg.setAttribute('aria-hidden', 'true'));
+  });
+  document.querySelectorAll('.kg-product-card-button[target="_blank"]').forEach((button) => {
+    const note = document.createElement('span');
+    note.className = 'visually-hidden';
+    note.textContent = ' (opens in a new tab)';
+    button.append(note);
+  });
+}
+
+/**
  * Video and audio cards. With card_assets off, Ghost's own player script
  * never loads, so its controls are dead. Replace them with the Video.js 10
  * player (self-hosted in assets/vendor/videojs, Neutral skin), loaded only on
@@ -245,4 +272,5 @@ initMenu();
 initToggles();
 initSignupCards();
 initScrollers();
+initCardLabels();
 initMedia();
