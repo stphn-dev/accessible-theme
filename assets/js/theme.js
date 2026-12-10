@@ -159,7 +159,6 @@ function initScrollers() {
  * - The file card's icon carries <title>download-circle</title>, which ends
  *   up in the link's name ("… 1 MB download-circle").
  * - Product card stars are five unlabeled SVGs; name the row "Rated N out of 5".
- * - The product button opens a new tab without saying so (WCAG G201).
  */
 function initCardLabels() {
   document.querySelectorAll('.kg-file-card-icon svg').forEach((svg) => {
@@ -171,12 +170,6 @@ function initCardLabels() {
     rating.setAttribute('role', 'img');
     rating.setAttribute('aria-label', `Rated ${stars} out of 5`);
     rating.querySelectorAll('svg').forEach((svg) => svg.setAttribute('aria-hidden', 'true'));
-  });
-  document.querySelectorAll('.kg-product-card-button[target="_blank"]').forEach((button) => {
-    const note = document.createElement('span');
-    note.className = 'visually-hidden';
-    note.textContent = ' (opens in a new tab)';
-    button.append(note);
   });
 }
 
