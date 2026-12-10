@@ -302,6 +302,40 @@ time, .num { font-variant-numeric: tabular-nums; }
 .header-actions { display: flex; align-items: center; gap: var(--space-xs); flex: none; margin-left: auto; }
 .header-actions .sign { min-height: var(--tap); padding: 0 var(--space-m); font-size: 1rem; justify-content: center; }
 
+/* Search opens Ghost's search window (Ghost's own UI, like Portal). */
+.search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--space-s);
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+.search-toggle .icon { font-size: 1.125rem; }
+.search-toggle:hover .search-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root:not(.js) .search-toggle { display: none; }
+/* One button per screen size: beside Subscribe on wide screens, the last row
+   of the Menu panel on small ones. Sites without navigation have no Menu, so
+   their header button stays, icon only, with the name kept for screen readers. */
+@media (min-width: 43.75em) { .search-toggle--menu { display: none; } }
+@media (max-width: 43.6875em) {
+  .site-header:has(.site-nav) .search-toggle--header { display: none; }
+  .search-toggle--header .search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root.js .site-nav.is-open .search-toggle--menu {
+    width: 100%;
+    min-height: 52px;
+    justify-content: flex-start;
+    padding-inline: 0;
+    border-top: var(--rule) solid var(--hair);
+    font-size: 1.125rem;
+  }
+}
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -364,7 +398,7 @@ time, .num { font-variant-numeric: tabular-nums; }
   border-color: var(--edge-primary);
   --focus-ring: var(--on-primary);
 }
-:root[data-brand-header="on"] :is(.site-header, .site-footer) :is(.brand, .menu-toggle, a:not(.sign), p, h2, address, small) { color: var(--on-primary); }
+:root[data-brand-header="on"] :is(.site-header, .site-footer) :is(.brand, .menu-toggle, .search-toggle, a:not(.sign), p, h2, address, small) { color: var(--on-primary); }
 :root[data-brand-header="on"] .menu-toggle { border-color: var(--on-primary); }
 :root[data-brand-header="on"] .site-header .header-actions .sign { --sign-bg: var(--on-primary); --sign-fg: var(--primary); --sign-edge: var(--on-primary); }
 :root[data-brand-header="on"] :is(.site-header, .site-footer) .brand-logo {
@@ -373,7 +407,7 @@ time, .num { font-variant-numeric: tabular-nums; }
   border-radius: var(--radius-m);
 }
 :root[data-brand-header="on"] :is(.site-footer) :is(.footer-nav li, .footer-bottom, .footer-top) { border-color: color-mix(in srgb, var(--on-primary) 40%, transparent); }
-:root[data-brand-header="on"] .site-nav.is-open, :root[data-brand-header="on"] .site-nav.is-open li + li { border-color: color-mix(in srgb, var(--on-primary) 40%, transparent); }
+:root[data-brand-header="on"] .site-nav.is-open, :root[data-brand-header="on"] .site-nav.is-open :is(li + li, .search-toggle--menu) { border-color: color-mix(in srgb, var(--on-primary) 40%, transparent); }
 
 /* ---------- Wayfinder: "You are here" breadcrumb ---------- */
 .wayfinder {

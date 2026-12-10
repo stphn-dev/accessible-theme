@@ -1,0 +1,10 @@
+{{!--
+  Opens Ghost's search window, which needs JavaScript; CSS hides it without.
+  The header shows it beside Subscribe on wide screens; on small screens it
+  moves into the Menu panel, so the logo keeps its room.
+  Parameters: class (an extra class for where it sits).
+--}}
+<button class="search-toggle {{class}}" type="button" data-ghost-search>
+  {{> "icons/search" class=""}}
+  <span class="search-label">Search</span>
+</button>

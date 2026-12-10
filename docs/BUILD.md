@@ -81,6 +81,8 @@ That's five custom settings out of Ghost's limit of 20. Each new one must pass t
 - **Homepage:** `home.hbs` renders `/`. Optional theme convention: a page with the slug `home` is the homepage's editor content. Its title, excerpt and featured image (else the Publication cover) make the hero, and its content follows. Without one, the hero is the site title, description and Publication cover. The setup docs must say: the page also shows at `/home/`; its "Show title and feature image" switch has no effect on the homepage (Ghost hides it from `{{#get}}`); the slug must be exactly `home` (not `home-2`).
 - **A header card first takes over the top of the page.** On the homepage and pages, content that opens with Ghost's header card hides the theme's hero or title block (CSS `:has()`), keeping its `h1` for screen readers, since the card's heading is an `h2`. Posts keep their title block. The header card's own accessibility (editor-chosen colors, lazy top image) is M2 card work.
 - **Portal is Ghost's own UI.** Link to it (`data-portal="signup"`). Its accessibility problems are documented and reported upstream, not patched.
+- **Search is Ghost's own UI too.** A Search button (`data-ghost-search`) beside Subscribe, or as the last row of the Menu on small screens, opens it. theme.js returns focus on close, the one problem the theme can reach. The window's low-contrast text is listed in the README.
+- **No comments.** Ghost's comments fail AA (contrast, an unnamed button, heading order) and load Gravatar for every visitor, so the theme doesn't call `{{comments}}`. The README says how to add them back. Revisit if Ghost fixes them.
 
 ## 7. Ghost details to get right
 

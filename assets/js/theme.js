@@ -1,8 +1,9 @@
 // Theme behavior. Pages work without this file: the nav shows as a list and
 // toggle cards show their content. This adds the Menu disclosure, accessible
 // toggle cards, labels and announcements for signup cards, and keyboard
-// access to code blocks and tables that scroll sideways, names for file and
-// product card parts, and the Video.js players for video and audio cards.
+// access to code blocks and tables that scroll sideways, focus after Ghost's
+// search closes, names for file and product card parts, and the Video.js
+// players for video and audio cards.
 
 /** Mobile Menu button: a disclosure with aria-expanded and aria-controls. */
 function initMenu() {
@@ -155,6 +156,44 @@ function initScrollers() {
 }
 
 /**
+ * Ghost's search window (sodo-search, opened by the header's Search button or
+ * Ctrl/Cmd+K) sends focus to the top of the page when it closes. Put focus
+ * back where it was: the Search button, or whatever had it before the shortcut.
+ * Ghost draws the window in an iframe inside #sodo-search-root, which its
+ * script adds to the page after this one runs.
+ */
+function initSearchFocus() {
+  /** @type {HTMLElement | null} */
+  let lastFocus = null;
+  document.addEventListener('focusin', (event) => {
+    const target = /** @type {HTMLElement} */ (event.target);
+    if (!target.closest('#sodo-search-root')) lastFocus = target;
+  });
+
+  /** @param {Element} root */
+  const watch = (root) => {
+    let open = root.childElementCount > 0;
+    new MutationObserver(() => {
+      const nowOpen = root.childElementCount > 0;
+      if (open && !nowOpen) {
+        const fallback = /** @type {HTMLElement[]} */ ([...document.querySelectorAll('[data-ghost-search]')])
+          .find((button) => button.offsetParent !== null);
+        (lastFocus?.isConnected ? lastFocus : fallback)?.focus();
+      }
+      open = nowOpen;
+    }).observe(root, { childList: true });
+  };
+
+  const root = document.getElementById('sodo-search-root');
+  if (root) return watch(root);
+  const waiting = new MutationObserver(() => {
+    const added = document.getElementById('sodo-search-root');
+    if (added) { waiting.disconnect(); watch(added); }
+  });
+  waiting.observe(document.body, { childList: true });
+}
+
+/**
  * Names Ghost's file and product card markup gets wrong:
  * - The file card's icon carries <title>download-circle</title>, which ends
  *   up in the link's name ("… 1 MB download-circle").
@@ -265,5 +304,6 @@ initMenu();
 initToggles();
 initSignupCards();
 initScrollers();
+initSearchFocus();
 initCardLabels();
 initMedia();

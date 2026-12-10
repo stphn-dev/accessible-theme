@@ -5,6 +5,8 @@
     </div>
 
     <div class="header-actions">
+      {{> search-button class="search-toggle--header"}}
+
       {{#if @site.members_enabled}}
         {{!-- Ghost's Portal opens on click; it needs JavaScript. --}}
         {{#if @member}}
@@ -29,6 +31,7 @@
     {{#if @site.navigation}}
       <nav class="site-nav" id="site-nav" aria-label="Main">
         {{navigation}}
+        {{> search-button class="search-toggle--menu"}}
       </nav>
     {{/if}}
   </div>
