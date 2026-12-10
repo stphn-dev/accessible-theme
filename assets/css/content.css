@@ -49,12 +49,15 @@
 .gh-content.section:has(> .toc:first-child) { margin-top: 0; }
 .gh-content strong { font-weight: 700; }
 
+/* The grid doesn't collapse margins, so the rule spaces itself on both sides
+   through the flow rules instead of its own top and bottom margins. */
 .gh-content hr {
   border: 0;
   height: var(--rule-strong);
   background: var(--hair);
-  margin-block: 2.5em;
+  margin-inline: 0;
 }
+.gh-content > hr, .gh-content > hr + * { margin-top: 2.5rem; }
 
 .gh-content blockquote:not([class]) {
   padding-left: var(--space-l);
@@ -251,11 +254,13 @@
 .kg-file-card-icon circle { display: none; }
 .kg-file-card-icon :is(polyline, line) { stroke-width: 2px; }
 
-/* ---------- Product card ---------- */
+/* ---------- Product card ----------
+   Fills the column like the other cards. Once the card is wide enough, the
+   image sits beside the text; the last row takes any spare height. */
+.kg-product-card { container-type: inline-size; }
 .kg-product-card-container {
   display: grid;
   gap: var(--space-m);
-  max-width: 30rem;
   padding: var(--space-l);
   border: var(--rule-strong) solid var(--text);
   border-radius: var(--radius-l);
@@ -270,6 +275,16 @@
 .kg-product-card-description { color: var(--muted); }
 .kg-product-card-description > * + * { margin-top: 0.8em; }
 .kg-product-card-button { justify-self: stretch; }
+@container (min-width: 34rem) {
+  .kg-product-card-container:has(> .kg-product-card-image) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: var(--space-l);
+  }
+  .kg-product-card-container:has(> .kg-product-card-image) > * { grid-column: 2; align-self: start; }
+  .kg-product-card-container > .kg-product-card-image { grid-column: 1; grid-row: 1 / span 4; aspect-ratio: 1; }
+  .kg-product-card-container:has(> .kg-product-card-image) > .kg-product-card-button { justify-self: start; }
+}
 
 /* ---------- Header card (v2) ----------
    Ghost picks the text color from the background the editor chose; the

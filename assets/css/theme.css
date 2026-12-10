@@ -731,6 +731,8 @@ main:has(.gh-content h1) .page-title--hidden { display: none; }
 
 .feature-image { width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; }
 .feature-image + .gh-content { margin-top: var(--space-2xl); }
+/* Straight after the post header, its bottom padding is the gap. */
+.article-header + .gh-content { margin-top: 0; }
 .feature-image img { width: 100%; border-radius: var(--radius-m); background: var(--alt); }
 .feature-image figcaption, .gh-content figcaption {
   font-size: var(--small);
