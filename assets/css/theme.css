@@ -641,6 +641,17 @@ time, .num { font-variant-numeric: tabular-nums; }
   color: var(--text);
   font-weight: 700;
 }
+/* Who can read a post (partials/access-label.hbs): a lock and words, never color alone. */
+.access-label { display: inline-flex; align-items: center; gap: 0.35em; color: var(--text); font-weight: 700; }
+.route-name .access-label {
+  display: flex;
+  margin-top: var(--space-2xs);
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: var(--small);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
 
 .post-list { display: grid; border-top: var(--rule-strong) solid var(--text); }
 .post-list > li { border-bottom: var(--rule) solid var(--hair); }

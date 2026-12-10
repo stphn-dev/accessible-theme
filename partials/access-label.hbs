@@ -1,0 +1,12 @@
+{{!--
+  Who can read a post, in the same words as the members box
+  (partials/content-cta.hbs). Nothing for public posts. Called with the post
+  as the context: notices, the post's byline and "Keep reading" links.
+--}}
+{{#has visibility="paid"}}
+  <span class="access-label">{{> "icons/lock"}} Paying subscribers only</span>
+{{else has visibility="tiers"}}
+  <span class="access-label">{{> "icons/lock"}} {{tiers}} only</span>
+{{else has visibility="members"}}
+  <span class="access-label">{{> "icons/lock"}} Subscribers only</span>
+{{/has}}

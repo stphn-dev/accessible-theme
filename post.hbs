@@ -51,7 +51,7 @@
         </div>
         <ul class="directory" role="list">
           {{#foreach related}}
-            {{> route href=url name=title desc=excerpt}}
+            {{> route href=url name=title desc=excerpt access=true}}
           {{/foreach}}
         </ul>
       </section>

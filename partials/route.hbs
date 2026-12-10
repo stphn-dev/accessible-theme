@@ -2,11 +2,17 @@
   One stop in a directory (ul.directory): a big link with a name, a short
   description and an arrow. Used for "Keep reading" under posts, and for the
   homepage directory.
-  Parameters: href, name, desc (optional).
+  Parameters: href, name, desc (optional), access (true for posts: adds who
+  can read it to the name, so the link says so too).
 --}}
 <li>
   <a class="route" href="{{href}}">
-    <span class="route-name">{{name}}</span>
+    <span class="route-name">
+      {{name}}
+      {{#if access}}
+        {{> access-label}}
+      {{/if}}
+    </span>
     {{#if desc}}
       <span class="route-desc">{{desc}}</span>
     {{/if}}
